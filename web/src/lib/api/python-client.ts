@@ -1,6 +1,6 @@
 /**
  * Typed HTTP client for calling the Python FastAPI service.
- * Sends the shared INTERNAL_API_KEY on every request.
+ * Server-only: sends the shared INTERNAL_API_KEY on every request.
  */
 
 type HttpMethod = "GET" | "POST" | "PUT" | "DELETE";
@@ -21,9 +21,19 @@ class PythonApiError extends Error {
   }
 }
 
-async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+export function getPythonApiConfig(): { baseUrl: string; apiKey: string } {
   const baseUrl = process.env.PYTHON_API_URL || "http://localhost:8000";
-  const apiKey = process.env.INTERNAL_API_KEY || "bizlens_internal_secret_key_2025";
+  const apiKey = process.env.INTERNAL_API_KEY;
+  if (!apiKey) {
+    throw new Error(
+      "INTERNAL_API_KEY is not configured in the server environment.",
+    );
+  }
+  return { baseUrl, apiKey };
+}
+
+async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  const { baseUrl, apiKey } = getPythonApiConfig();
 
   const url = `${baseUrl}${path}`;
   const { method = "GET", body, headers = {} } = options;
@@ -44,7 +54,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
     const msg = err instanceof Error ? err.message : String(err);
     if (msg.includes("fetch failed") || msg.includes("ECONNREFUSED") || msg.includes("ENOTFOUND")) {
       throw new Error(
-        `Cannot connect to Python Analytics service at ${baseUrl}. Make sure the FastAPI server is running (\`uvicorn app.main:app --port 8000\`) or check PYTHON_API_URL in your environment.`,
+        `Cannot connect to Python Analytics service at ${baseUrl}. Make sure the FastAPI server is running or check PYTHON_API_URL.`,
       );
     }
     throw err;
@@ -122,6 +132,7 @@ export interface ReportResponse {
   id: string;
   business_id: string;
   dataset_id: string;
+  title: string;
   pdf_url: string;
   generated_at: string;
 }
@@ -182,6 +193,63 @@ export async function generatePdfReport(
   return request<ReportResponse>("/reports/generate", {
     method: "POST",
     body: { business_id: businessId, dataset_id: datasetId },
+  });
+}
+
+export async function understandDataset(
+  datasetId: string,
+  blobUrl: string,
+) {
+  return request<{
+    dataset_id: string;
+    status: string;
+    profile: Record<string, unknown>;
+    understanding: Record<string, unknown>;
+  }>(`/datasets/${datasetId}/understand`, {
+    method: "POST",
+    body: { blob_url: blobUrl },
+  });
+}
+
+export async function buildDatasetDashboard(
+  datasetId: string,
+  blobUrl: string,
+  overrides?: Record<string, unknown> | null,
+) {
+  return request<{
+    dataset_id: string;
+    snapshot_id: string;
+    status: string;
+    dashboard_spec_v2: Record<string, unknown>;
+    insights: { text: string; category: string }[];
+  }>(`/datasets/${datasetId}/build`, {
+    method: "POST",
+    body: { blob_url: blobUrl, overrides: overrides ?? null },
+  });
+}
+
+export async function filterDatasetDashboard(
+  datasetId: string,
+  blobUrl: string,
+  filters: {
+    date_from?: string | null;
+    date_to?: string | null;
+    category_filters?: Record<string, string> | null;
+  },
+) {
+  return request<{
+    dataset_id: string;
+    dashboard_spec_v2: Record<string, unknown>;
+    insights: { text: string; category: string }[];
+    empty_filtered: boolean;
+  }>(`/datasets/${datasetId}/filter`, {
+    method: "POST",
+    body: {
+      blob_url: blobUrl,
+      date_from: filters.date_from ?? null,
+      date_to: filters.date_to ?? null,
+      category_filters: filters.category_filters ?? null,
+    },
   });
 }
 

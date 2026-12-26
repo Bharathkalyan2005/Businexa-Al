@@ -1,41 +1,8 @@
 "use client";
 
 import React from "react";
+import { MetricIcon } from "@/components/ui/metric-icon";
 import type { KpiCard } from "@/lib/types/universal-dashboard";
-import {
-  TrendingUp,
-  TrendingDown,
-  Activity,
-  Users,
-  BarChart2,
-  Layers,
-  Tag,
-  Calendar,
-  ArrowUp,
-  ArrowDown,
-  Table2,
-  Hash,
-  Percent,
-  DollarSign,
-} from "lucide-react";
-
-const ICON_MAP: Record<string, React.ElementType> = {
-  "trending-up": TrendingUp,
-  "trending-down": TrendingDown,
-  activity: Activity,
-  users: Users,
-  chart: BarChart2,
-  layers: Layers,
-  tag: Tag,
-  calendar: Calendar,
-  "arrow-up": ArrowUp,
-  "arrow-down": ArrowDown,
-  table: Table2,
-  columns: Layers,
-  hash: Hash,
-  percent: Percent,
-  currency: DollarSign,
-};
 
 function formatValue(value: number | string | null, format: string): string {
   if (value === null || value === undefined) return "—";
@@ -52,7 +19,7 @@ function formatValue(value: number | string | null, format: string): string {
     default:
       if (num >= 1_000_000) return `${(num / 1_000_000).toFixed(2)}M`;
       if (num >= 1_000) return `${(num / 1_000).toFixed(1)}K`;
-      return num % 1 === 0 ? num.toLocaleString() : num.toFixed(2);
+      return num % 1 === 0 ? num.toLocaleString("en-US") : num.toFixed(2);
   }
 }
 
@@ -62,11 +29,10 @@ interface KpiCardProps {
 }
 
 export function KpiCardComponent({ card, accent }: KpiCardProps) {
-  const IconComp = ICON_MAP[card.icon] ?? BarChart2;
   const displayValue = formatValue(card.value, card.format);
 
   return (
-    <div className="group relative overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-0.5">
+    <div className="group relative overflow-hidden rounded-[12px] border border-border bg-card p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_12px_rgba(15,23,42,0.03)] transition-all duration-200 hover:shadow-md">
       {/* Subtle accent gradient top bar */}
       <div
         className="absolute inset-x-0 top-0 h-0.5 opacity-80"
@@ -77,7 +43,7 @@ export function KpiCardComponent({ card, accent }: KpiCardProps) {
           <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground truncate">
             {card.title}
           </p>
-          <p className="mt-2 text-3xl font-bold tracking-tight text-foreground" title={String(card.value ?? "")}>
+          <p className="mt-2 text-3xl font-bold tracking-tight tabular-nums text-foreground" title={String(card.value ?? "")}>
             {displayValue}
           </p>
         </div>
@@ -85,7 +51,14 @@ export function KpiCardComponent({ card, accent }: KpiCardProps) {
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ml-3"
           style={{ backgroundColor: `${accent}18` }}
         >
-          <IconComp className="h-5 w-5" style={{ color: accent }} strokeWidth={1.8} />
+          <MetricIcon
+            iconKey={card.icon}
+            label={card.title}
+            unit={card.format}
+            className="h-5 w-5"
+            style={{ color: accent }}
+            strokeWidth={1.8}
+          />
         </div>
       </div>
     </div>

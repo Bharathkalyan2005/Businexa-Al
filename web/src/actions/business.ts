@@ -1,14 +1,16 @@
 "use server";
 
-import { and, asc, eq } from "drizzle-orm";
+import { auth } from "@clerk/nextjs/server";
+import { asc, eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
 
-import { getCurrentUser } from "@/lib/auth/get-current-user";
+import { getCurrentUser, getOwnedBusiness } from "@/lib/auth/get-current-user";
 import { isBusinessType } from "@/lib/constants";
 import { db } from "@/lib/db";
 import { businesses, type Business } from "@/lib/db/schema";
 
 export async function createBusiness(formData: FormData): Promise<{ error?: string }> {
+  await auth.protect();
   const user = await getCurrentUser();
   if (!user) {
     return { error: "You must be signed in to create a business." };
@@ -52,14 +54,5 @@ export async function getBusinessesForCurrentUser(): Promise<Business[]> {
 export async function getBusinessForCurrentUser(
   businessId: string,
 ): Promise<Business | null> {
-  const user = await getCurrentUser();
-  if (!user) {
-    return null;
-  }
-
-  const business = await db.query.businesses.findFirst({
-    where: and(eq(businesses.id, businessId), eq(businesses.userId, user.id)),
-  });
-
-  return business ?? null;
+  return getOwnedBusiness(businessId);
 }

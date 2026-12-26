@@ -16,7 +16,7 @@
 │                 │                                     │
 │                 ├── Neon Postgres                     │
 │                 ├── Vercel Blob (PDF upload)          │
-│                 └── Google Gemini API (AI)            │
+│                 └── Groq + Google Gemini API (AI)     │
 └──────────────────────────────────────────────────────┘
 ```
 
@@ -32,7 +32,7 @@
    - Sign-in URL: `/sign-in`
    - Sign-up URL: `/sign-up`
    - After sign-in: `/dashboard`
-   - After sign-up: `/create-business`
+   - After sign-up: `/onboarding`
 
 ### 1b. Neon Postgres (Database)
 1. Go to [neon.tech](https://neon.tech) → Create project
@@ -44,10 +44,10 @@
 1. Go to your [Vercel dashboard](https://vercel.com) → Storage → Create Blob store
 2. Copy the **Read/Write Token** — you'll need it in both services
 
-### 1d. Google Gemini API Key
-1. Go to [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)
-2. Create a new API key
-3. Keep it for the Python service only
+### 1d. AI Provider Keys (Groq & Google Gemini)
+1. Get a Groq API key at [console.groq.com](https://console.groq.com) (`GROQ_API_KEY`, primary)
+2. Get a Google Gemini API key at [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey) (`GEMINI_API_KEY`, automatic failover)
+3. Keep both keys on the Python API service only (never expose them client-side)
 
 ---
 
@@ -81,7 +81,8 @@ Verify the tables exist by checking your Neon console — you should see:
 | `DATABASE_URL` | Your Neon pooled connection string |
 | `INTERNAL_API_KEY` | A strong random secret (generate with `openssl rand -hex 32`) |
 | `CORS_ORIGINS` | `https://your-app.vercel.app` (fill in after step 4) |
-| `GEMINI_API_KEY` | Your Gemini API key |
+| `GROQ_API_KEY` | Your Groq API key (primary AI provider) |
+| `GEMINI_API_KEY` | Your Gemini API key (failover AI provider) |
 | `BLOB_READ_WRITE_TOKEN` | Your Vercel Blob token |
 | `RATE_LIMIT_CHAT` | `10` |
 | `RATE_LIMIT_REPORTS` | `5` |
@@ -137,13 +138,13 @@ Verify the tables exist by checking your Neon console — you should see:
 - [ ] CORS rejects request from `https://evil.com` (test with curl)
 
 ### Functional E2E Test (do this on the deployed URLs)
-1. [ ] Sign up with a new email → lands on Create Business
-2. [ ] Create business (e.g. "Test Restaurant", type: Restaurant)
-3. [ ] Upload `sample_restaurant_sales.xlsx` → see profiling results
-4. [ ] Navigate to Dashboard → see KPI cards populated with real data
-5. [ ] Ask a question in the AI chat → get a real Gemini response
-6. [ ] Go to Reports → click Generate New Report → PDF downloads
-7. [ ] Sign out → sign back in → data is still there
+1. [ ] Sign up with a new email or Google → lands on Onboarding (`/onboarding`)
+2. [ ] Create workspace (e.g. "Test Cafe") and upload a CSV/XLSX or open a sample dataset
+3. [ ] Confirm detected column meanings on `/dashboard/.../datasets/.../confirm`
+4. [ ] Navigate to Dashboard → see domain-specific KPI cards, charts, filters, and data table
+5. [ ] Ask a question in the AI chat side panel → get a streamed answer grounded in the dataset
+6. [ ] Go to Reports → generate a dataset-named PDF report and verify download + preview
+7. [ ] Sign out → confirm `/dashboard` redirects to `/sign-in` and a second account gets 404/forbidden on direct dataset URLs
 
 ---
 
@@ -161,7 +162,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000)
 
-> **Note**: Without real Clerk keys, auth will be mocked/broken. You can use the placeholder keys for UI development only — sign-in/sign-up won't work.
+> **Note**: Both `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` are required in `web/.env.local`. Placeholder keys are no longer accepted.
 
 ---
 

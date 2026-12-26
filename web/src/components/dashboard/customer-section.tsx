@@ -34,7 +34,7 @@ export function CustomerSection({
           </div>
           <div>
             <p className="text-xs font-medium text-muted-foreground">Unique {label}s</p>
-            <p className="text-xl font-bold">{customerCount.toLocaleString()}</p>
+            <p suppressHydrationWarning className="text-xl font-bold">{customerCount.toLocaleString("en-US")}</p>
           </div>
         </div>
 

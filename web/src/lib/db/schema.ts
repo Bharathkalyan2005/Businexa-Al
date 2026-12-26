@@ -77,6 +77,12 @@ export const datasets = pgTable("datasets", {
   filename: text("filename").notNull(),
   storageUrl: text("storage_url").notNull(),
   status: datasetStatusEnum("status").notNull().default("uploaded"),
+  rowCount: numeric("row_count"),
+  detectedDomain: text("detected_domain"),
+  entityName: text("entity_name"),
+  errorMessage: text("error_message"),
+  profileJson: jsonb("profile_json"),
+  columnOverridesJson: jsonb("column_overrides_json"),
   uploadedAt: timestamp("uploaded_at", { withTimezone: true })
     .notNull()
     .defaultNow(),
@@ -126,6 +132,9 @@ export const chatMessages = pgTable("chat_messages", {
   businessId: uuid("business_id")
     .notNull()
     .references(() => businesses.id, { onDelete: "cascade" }),
+  datasetId: uuid("dataset_id").references(() => datasets.id, {
+    onDelete: "cascade",
+  }),
   role: chatRoleEnum("role").notNull(),
   content: text("content").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true })
@@ -141,6 +150,7 @@ export const reports = pgTable("reports", {
   datasetId: uuid("dataset_id")
     .notNull()
     .references(() => datasets.id, { onDelete: "cascade" }),
+  title: text("title"),
   pdfUrl: text("pdf_url").notNull(),
   generatedAt: timestamp("generated_at", { withTimezone: true })
     .notNull()
@@ -167,6 +177,7 @@ export const datasetsRelations = relations(datasets, ({ one, many }) => ({
   columns: many(datasetColumns),
   metricsSnapshots: many(metricsSnapshots),
   insights: many(insights),
+  chatMessages: many(chatMessages),
   reports: many(reports),
 }));
 
@@ -195,6 +206,10 @@ export const chatMessagesRelations = relations(chatMessages, ({ one }) => ({
   business: one(businesses, {
     fields: [chatMessages.businessId],
     references: [businesses.id],
+  }),
+  dataset: one(datasets, {
+    fields: [chatMessages.datasetId],
+    references: [datasets.id],
   }),
 }));
 

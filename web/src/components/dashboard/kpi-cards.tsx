@@ -107,8 +107,8 @@ export function KpiCards({
                 </div>
               </div>
               <div className="mt-3 flex items-baseline gap-2">
-                <p className="text-2xl font-bold tracking-tight">
-                  {totalQuantity.toLocaleString()}
+                <p suppressHydrationWarning className="text-2xl font-bold tracking-tight">
+                  {totalQuantity.toLocaleString("en-US")}
                 </p>
               </div>
               <div className="mt-2 text-xs text-muted-foreground">Units sold across all items</div>
@@ -146,8 +146,8 @@ export function KpiCards({
             </div>
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <p className="text-2xl font-bold tracking-tight">
-              {orders !== null ? orders.toLocaleString() : "0"}
+            <p suppressHydrationWarning className="text-2xl font-bold tracking-tight">
+              {orders !== null ? orders.toLocaleString("en-US") : "0"}
             </p>
           </div>
           <div className="mt-2 text-xs text-muted-foreground">Total rows in dataset</div>

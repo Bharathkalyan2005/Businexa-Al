@@ -25,19 +25,29 @@ class DatabasePool:
         return cls._instance
 
     def _get_connection(self) -> pg8000.native.Connection:
+        import time
+
         parsed = urlparse(settings.database_url)
         ssl_ctx = ssl.create_default_context()
         ssl_ctx.check_hostname = False
         ssl_ctx.verify_mode = ssl.CERT_NONE
 
-        return pg8000.native.Connection(
-            user=parsed.username,
-            password=parsed.password,
-            host=parsed.hostname,
-            port=parsed.port or 5432,
-            database=parsed.path.lstrip("/"),
-            ssl_context=ssl_ctx,
-        )
+        last_err = None
+        for attempt in range(3):
+            try:
+                return pg8000.native.Connection(
+                    user=parsed.username,
+                    password=parsed.password,
+                    host=parsed.hostname,
+                    port=parsed.port or 5432,
+                    database=parsed.path.lstrip("/"),
+                    ssl_context=ssl_ctx,
+                    timeout=15,
+                )
+            except Exception as e:
+                last_err = e
+                time.sleep(1.0)
+        raise last_err
 
     async def connect(self) -> None:
         """Validate connection."""

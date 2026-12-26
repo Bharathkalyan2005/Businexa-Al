@@ -1,14 +1,19 @@
+import { auth } from "@clerk/nextjs/server";
 import { notFound } from "next/navigation";
 
 import { getBusinessForCurrentUser } from "@/actions/business";
+import { getDatasetsForBusiness } from "@/actions/datasets";
 import { getReportsForBusiness } from "@/actions/reports";
 import { DashboardHeader } from "@/components/layout/dashboard-header";
 import { GenerateButton } from "@/components/reports/generate-button";
 import { ReportList } from "@/components/reports/report-list";
 
-type ReportsPageProps = PageProps<"/dashboard/[businessId]/reports">;
-
-export default async function ReportsPage({ params }: ReportsPageProps) {
+export default async function ReportsPage({
+  params,
+}: {
+  params: Promise<{ businessId: string }>;
+}) {
+  await auth.protect();
   const { businessId } = await params;
   const business = await getBusinessForCurrentUser(businessId);
 
@@ -16,23 +21,33 @@ export default async function ReportsPage({ params }: ReportsPageProps) {
     notFound();
   }
 
-  const reports = await getReportsForBusiness(businessId);
+  const [reports, datasets] = await Promise.all([
+    getReportsForBusiness(businessId),
+    getDatasetsForBusiness(businessId),
+  ]);
 
   return (
     <>
       <DashboardHeader
         title="Reports"
-        description={`Executive summaries and downloadable PDF documentation for ${business.name}.`}
+        description={`Dataset summaries and downloadable PDF reports for ${business.name}.`}
       />
-      <main className="flex-1 space-y-6 p-8">
-        <div className="flex items-center justify-between">
+      <main className="mx-auto w-full max-w-[1280px] flex-1 space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-lg font-semibold tracking-tight">Business Reports</h2>
+            <h2 className="text-lg font-semibold tracking-tight">Reports</h2>
             <p className="text-sm text-muted-foreground">
-              Automated multi-page PDFs ready for stakeholders and management.
+              Every report matches your dataset dashboard numbers and units 1:1.
             </p>
           </div>
-          <GenerateButton businessId={businessId} />
+          <GenerateButton
+            businessId={businessId}
+            datasets={datasets.map((d) => ({
+              id: d.id,
+              filename: d.filename,
+              status: d.status,
+            }))}
+          />
         </div>
 
         <ReportList reports={reports} />

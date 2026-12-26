@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Prevent Next.js from intercepting fetch for DB packages — fixes
+  // "NeonDbError: Error connecting to database: TypeError: fetch failed"
+  serverExternalPackages: ["@neondatabase/serverless"],
   async headers() {
     return [
       {

@@ -1,16 +1,25 @@
+import { auth } from "@clerk/nextjs/server";
 import { notFound } from "next/navigation";
 
 import { getBusinessForCurrentUser } from "@/actions/business";
 import { DashboardHeader } from "@/components/layout/dashboard-header";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { SettingsPanel } from "@/components/settings/settings-panel";
+import { getCurrentUser } from "@/lib/auth/get-current-user";
 
-type SettingsPageProps = PageProps<"/dashboard/[businessId]/settings">;
-
-export default async function SettingsPage({ params }: SettingsPageProps) {
+export default async function SettingsPage({
+  params,
+}: {
+  params: Promise<{ businessId: string }>;
+}) {
+  await auth.protect();
   const { businessId } = await params;
-  const business = await getBusinessForCurrentUser(businessId);
 
-  if (!business) {
+  const [user, business] = await Promise.all([
+    getCurrentUser(),
+    getBusinessForCurrentUser(businessId),
+  ]);
+
+  if (!user || !business) {
     notFound();
   }
 
@@ -18,26 +27,17 @@ export default async function SettingsPage({ params }: SettingsPageProps) {
     <>
       <DashboardHeader
         title="Settings"
-        description="Manage your business profile and preferences."
+        description="Manage your profile, workspace, theme, and data."
       />
-      <main className="flex-1 p-8">
-        <Card className="max-w-xl">
-          <CardHeader>
-            <CardTitle>Business profile</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4 text-sm">
-            <div>
-              <p className="text-muted-foreground">Business name</p>
-              <p className="font-medium">{business.name}</p>
-            </div>
-            <div>
-              <p className="text-muted-foreground">Business type</p>
-              <p className="font-medium capitalize">
-                {business.businessType.replace("_", " ")}
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+      <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <SettingsPanel
+          user={{ name: user.name, email: user.email }}
+          business={{
+            id: business.id,
+            name: business.name,
+            businessType: business.businessType,
+          }}
+        />
       </main>
     </>
   );

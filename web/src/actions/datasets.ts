@@ -1,17 +1,21 @@
 "use server";
 
-import { and, desc, eq } from "drizzle-orm";
+import { auth } from "@clerk/nextjs/server";
+import { desc, eq } from "drizzle-orm";
 
-import { getCurrentUser } from "@/lib/auth/get-current-user";
+import { getOwnedBusiness } from "@/lib/auth/get-current-user";
 import { db } from "@/lib/db";
-import { businesses, datasets } from "@/lib/db/schema";
+import { datasets } from "@/lib/db/schema";
 
 export type DatasetWithColumns = {
   id: string;
   businessId: string;
   filename: string;
-  storageUrl: string;
   status: string;
+  rowCount: number | null;
+  detectedDomain: string | null;
+  entityName: string | null;
+  errorMessage: string | null;
   uploadedAt: Date;
   columns: {
     id: string;
@@ -25,17 +29,12 @@ export type DatasetWithColumns = {
 export async function getDatasetsForBusiness(
   businessId: string,
 ): Promise<DatasetWithColumns[]> {
-  const user = await getCurrentUser();
-  if (!user) return [];
-
-  // Verify business ownership
-  const business = await db.query.businesses.findFirst({
-    where: and(eq(businesses.id, businessId), eq(businesses.userId, user.id)),
-  });
+  await auth.protect();
+  const business = await getOwnedBusiness(businessId);
   if (!business) return [];
 
   const allDatasets = await db.query.datasets.findMany({
-    where: eq(datasets.businessId, businessId),
+    where: eq(datasets.businessId, business.id),
     orderBy: [desc(datasets.uploadedAt)],
     with: {
       columns: true,
@@ -46,8 +45,11 @@ export async function getDatasetsForBusiness(
     id: d.id,
     businessId: d.businessId,
     filename: d.filename,
-    storageUrl: d.storageUrl,
     status: d.status,
+    rowCount: d.rowCount != null ? Number(d.rowCount) : null,
+    detectedDomain: d.detectedDomain ?? null,
+    entityName: d.entityName ?? null,
+    errorMessage: d.errorMessage ?? null,
     uploadedAt: d.uploadedAt,
     columns: d.columns.map((c) => ({
       id: c.id,

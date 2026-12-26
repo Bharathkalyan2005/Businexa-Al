@@ -1,56 +1,123 @@
 "use client";
 
-import { useCallback, useState, useRef } from "react";
-import { Upload, FileSpreadsheet, X, Loader2 } from "lucide-react";
+import { useCallback, useRef, useState } from "react";
+import { Check, FileSpreadsheet, Loader2, Upload, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import type { DataProfileV2, DatasetUnderstanding } from "@/lib/types/understanding";
 import { cn } from "@/lib/utils";
 
-type UploadState = "idle" | "uploading" | "success" | "error";
+export type UploadProgressStep =
+  | "idle"
+  | "uploading"
+  | "reading"
+  | "understanding"
+  | "confirm"
+  | "building"
+  | "error";
 
-type UploadResponse = {
+export interface UploadUnderstandResponse {
   dataset?: {
     id: string;
     filename: string;
-    storageUrl: string;
     status: string;
   };
-  profiling?: {
-    dataset_id: string;
-    row_count: number;
-    duplicate_count: number;
-    columns: {
-      column_name: string;
-      detected_type: string;
-      missing_count: number;
-      missing_pct: number;
-    }[];
-    quality_score: number;
-  };
+  profile?: DataProfileV2;
+  understanding?: DatasetUnderstanding;
   error?: string;
-};
+}
+
+const PROGRESS_STEPS: { id: UploadProgressStep; label: string }[] = [
+  { id: "uploading", label: "Uploading" },
+  { id: "reading", label: "Reading columns" },
+  { id: "understanding", label: "Understanding data" },
+  { id: "building", label: "Building dashboard" },
+];
+
+export function UploadStepBar({ currentStep }: { currentStep: UploadProgressStep }) {
+  const order: UploadProgressStep[] = [
+    "uploading",
+    "reading",
+    "understanding",
+    "confirm",
+    "building",
+  ];
+  const currentIdx = order.indexOf(currentStep);
+
+  return (
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      {PROGRESS_STEPS.map((step, idx) => {
+        const stepOrderIdx = idx === 3 ? 4 : idx;
+        const isDone =
+          currentIdx > stepOrderIdx ||
+          (currentStep === "confirm" && idx < 3);
+        const isActive =
+          (currentStep === step.id) ||
+          (currentStep === "confirm" && idx === 2 && false);
+
+        return (
+          <div
+            key={step.id}
+            className={cn(
+              "flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium transition-colors",
+              isDone
+                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                : isActive
+                ? "border-primary/40 bg-primary/10 text-primary"
+                : "border-border bg-card text-muted-foreground",
+            )}
+          >
+            {isDone ? (
+              <Check className="size-3.5 shrink-0" />
+            ) : isActive ? (
+              <Loader2 className="size-3.5 shrink-0 animate-spin" />
+            ) : (
+              <span className="flex size-4 shrink-0 items-center justify-center rounded-full border border-current text-[10px]">
+                {idx + 1}
+              </span>
+            )}
+            <span className="truncate">{step.label}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 type DropzoneProps = {
   businessId: string;
-  onUploadComplete?: (response: UploadResponse) => void;
+  onStepChange?: (step: UploadProgressStep) => void;
+  onUploadComplete?: (response: UploadUnderstandResponse) => void;
 };
 
 const ACCEPTED_EXTENSIONS = [".csv", ".xlsx"];
 const MAX_FILE_SIZE_MB = 10;
 const MAX_FILE_SIZE = MAX_FILE_SIZE_MB * 1024 * 1024;
 
-export function Dropzone({ businessId, onUploadComplete }: DropzoneProps) {
-  const [state, setState] = useState<UploadState>("idle");
+export function Dropzone({
+  businessId,
+  onStepChange,
+  onUploadComplete,
+}: DropzoneProps) {
+  const [step, setStep] = useState<UploadProgressStep>("idle");
   const [error, setError] = useState<string | null>(null);
   const [dragActive, setDragActive] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [progress, setProgress] = useState(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const setProgressStep = useCallback(
+    (next: UploadProgressStep) => {
+      setStep(next);
+      onStepChange?.(next);
+    },
+    [onStepChange],
+  );
 
   const validateFile = useCallback((file: File): string | null => {
     const name = file.name.toLowerCase();
-    const ext = name.substring(name.lastIndexOf("."));
+    const dotIndex = name.lastIndexOf(".");
+    const ext = dotIndex >= 0 ? name.substring(dotIndex) : "";
 
     if (!ACCEPTED_EXTENSIONS.includes(ext)) {
       return `Unsupported file type. Please upload a ${ACCEPTED_EXTENSIONS.join(" or ")} file.`;
@@ -79,52 +146,53 @@ export function Dropzone({ businessId, onUploadComplete }: DropzoneProps) {
   const uploadFile = useCallback(async () => {
     if (!selectedFile) return;
 
-    setState("uploading");
     setError(null);
-    setProgress(10);
+    setProgressStep("uploading");
+
+    const t1 = setTimeout(() => setProgressStep("reading"), 650);
+    const t2 = setTimeout(() => setProgressStep("understanding"), 1700);
 
     try {
       const formData = new FormData();
       formData.append("file", selectedFile);
       formData.append("businessId", businessId);
 
-      setProgress(30);
-
       const res = await fetch("/api/datasets/upload", {
         method: "POST",
         body: formData,
       });
 
-      setProgress(70);
+      clearTimeout(t1);
+      clearTimeout(t2);
 
-      const data = (await res.json()) as UploadResponse;
+      const data = (await res.json()) as UploadUnderstandResponse;
 
-      if (!res.ok || data.error) {
-        setState("error");
+      if (!res.ok || data.error || !data.profile || !data.understanding) {
+        setProgressStep("error");
         setError(data.error ?? `Upload failed (HTTP ${res.status})`);
         return;
       }
 
-      setProgress(100);
-      setState("success");
+      setProgressStep("confirm");
       onUploadComplete?.(data);
     } catch (err) {
-      setState("error");
+      clearTimeout(t1);
+      clearTimeout(t2);
+      setProgressStep("error");
       setError(
         err instanceof Error ? err.message : "An unexpected error occurred.",
       );
     }
-  }, [selectedFile, businessId, onUploadComplete]);
+  }, [selectedFile, businessId, onUploadComplete, setProgressStep]);
 
   const reset = useCallback(() => {
-    setState("idle");
+    setProgressStep("idle");
     setError(null);
     setSelectedFile(null);
-    setProgress(0);
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
-  }, []);
+  }, [setProgressStep]);
 
   const handleDrag = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -160,67 +228,69 @@ export function Dropzone({ businessId, onUploadComplete }: DropzoneProps) {
     [handleFile],
   );
 
+  const isBusy =
+    step === "uploading" || step === "reading" || step === "understanding";
+
   return (
     <div className="space-y-4">
-      {/* Dropzone area */}
       <Card
         className={cn(
           "border-2 border-dashed transition-colors cursor-pointer",
           dragActive && "border-primary bg-primary/5",
-          state === "error" && "border-destructive/50",
-          state === "success" && "border-green-500/50",
-          !dragActive && state === "idle" && "hover:border-primary/50",
+          step === "error" && "border-destructive/50",
+          !dragActive && step === "idle" && "hover:border-primary/50",
         )}
         onDragEnter={handleDrag}
         onDragLeave={handleDrag}
         onDragOver={handleDrag}
         onDrop={handleDrop}
-        onClick={() => state === "idle" && fileInputRef.current?.click()}
+        onClick={() => step === "idle" && !selectedFile && fileInputRef.current?.click()}
       >
         <CardContent className="flex flex-col items-center justify-center gap-3 py-12">
-          {state === "uploading" ? (
+          {isBusy ? (
             <>
               <Loader2 className="size-10 animate-spin text-primary" />
-              <p className="text-sm font-medium">
-                {progress < 50
-                  ? "Uploading file..."
-                  : "Profiling your data..."}
+              <p className="text-sm font-medium text-foreground">
+                {step === "uploading"
+                  ? "Uploading file securely..."
+                  : step === "reading"
+                  ? "Reading column names, types, and units..."
+                  : "Understanding dataset structure..."}
               </p>
-              <div className="h-2 w-48 overflow-hidden rounded-full bg-muted">
-                <div
-                  className="h-full rounded-full bg-primary transition-all duration-500"
-                  style={{ width: `${progress}%` }}
-                />
-              </div>
+              {selectedFile ? (
+                <p className="text-xs text-muted-foreground">{selectedFile.name}</p>
+              ) : null}
             </>
           ) : selectedFile ? (
             <>
               <FileSpreadsheet className="size-10 text-primary" />
               <div className="text-center">
                 <p className="text-sm font-medium">{selectedFile.name}</p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-muted-foreground tabular-nums">
                   {(selectedFile.size / 1024).toFixed(1)} KB
                 </p>
               </div>
-              <div className="flex gap-2">
-                <Button onClick={uploadFile} size="sm">
-                  <Upload className="mr-2 size-4" />
-                  Upload & Profile
+              <div className="flex flex-wrap justify-center gap-2">
+                <Button onClick={uploadFile} size="sm" className="gap-2">
+                  <Upload className="size-4" />
+                  Analyze File
                 </Button>
-                <Button onClick={reset} variant="outline" size="sm">
-                  <X className="mr-2 size-4" />
+                <Button onClick={reset} variant="outline" size="sm" className="gap-2">
+                  <X className="size-4" />
                   Remove
                 </Button>
               </div>
             </>
           ) : (
             <>
-              <Upload className="size-10 text-muted-foreground" />
+              <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <Upload className="size-6" />
+              </div>
               <div className="text-center">
-                <p className="text-sm font-medium">
-                  Drop your file here or click to browse
+                <p className="text-sm font-medium text-foreground">
+                  Drop your CSV or Excel file here, or click to browse
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Supports .csv and .xlsx files up to {MAX_FILE_SIZE_MB} MB
                 </p>
               </div>
@@ -229,7 +299,6 @@ export function Dropzone({ businessId, onUploadComplete }: DropzoneProps) {
         </CardContent>
       </Card>
 
-      {/* Hidden file input */}
       <input
         ref={fileInputRef}
         type="file"
@@ -238,22 +307,14 @@ export function Dropzone({ businessId, onUploadComplete }: DropzoneProps) {
         className="hidden"
       />
 
-      {/* Error message */}
-      {error && (
-        <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-3">
+      {error ? (
+        <div className="rounded-[12px] border border-destructive/30 bg-destructive/10 p-4">
           <p className="text-sm text-destructive">{error}</p>
-          {state === "error" && (
-            <Button
-              onClick={reset}
-              variant="outline"
-              size="sm"
-              className="mt-2"
-            >
-              Try again
-            </Button>
-          )}
+          <Button onClick={reset} variant="outline" size="sm" className="mt-2">
+            Try again
+          </Button>
         </div>
-      )}
+      ) : null}
     </div>
   );
 }

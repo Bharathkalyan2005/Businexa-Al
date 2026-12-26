@@ -18,7 +18,9 @@ class DatasetRepository:
     async def get_dataset(self, dataset_id: UUID) -> dict[str, Any] | None:
         """Fetch a single dataset by ID."""
         row = await self._db.fetch_one(
-            "SELECT id, business_id, filename, storage_url, status, uploaded_at "
+            "SELECT id, business_id, filename, storage_url, status, row_count, "
+            "detected_domain, entity_name, error_message, profile_json, "
+            "column_overrides_json, uploaded_at "
             "FROM datasets WHERE id = $1",
             dataset_id,
         )
@@ -26,11 +28,56 @@ class DatasetRepository:
             return None
         return dict(row)
 
-    async def update_status(self, dataset_id: UUID, status: str) -> None:
-        """Update the status column of a dataset."""
+    async def update_status(
+        self,
+        dataset_id: UUID,
+        status: str,
+        *,
+        error_message: str | None = None,
+    ) -> None:
+        """Update the status (and optional error_message) of a dataset."""
         await self._db.execute(
-            "UPDATE datasets SET status = $1 WHERE id = $2",
+            "UPDATE datasets SET status = $1, error_message = $2 WHERE id = $3",
             status,
+            error_message,
+            dataset_id,
+        )
+
+    async def save_understanding(
+        self,
+        dataset_id: UUID,
+        *,
+        row_count: int,
+        detected_domain: str,
+        entity_name: str,
+        profile_json: dict[str, Any],
+    ) -> None:
+        """Persist Step 1 profile and Step 2 understanding on the dataset."""
+        await self._db.execute(
+            "UPDATE datasets SET row_count = $1, detected_domain = $2, entity_name = $3, "
+            "profile_json = $4, error_message = NULL WHERE id = $5",
+            str(row_count),
+            detected_domain,
+            entity_name,
+            json.dumps(profile_json),
+            dataset_id,
+        )
+
+    async def save_build_metadata(
+        self,
+        dataset_id: UUID,
+        *,
+        detected_domain: str,
+        entity_name: str,
+        overrides: dict[str, Any] | None,
+    ) -> None:
+        """Persist confirmed domain, entity_name, and column overrides."""
+        await self._db.execute(
+            "UPDATE datasets SET detected_domain = $1, entity_name = $2, "
+            "column_overrides_json = $3, error_message = NULL WHERE id = $4",
+            detected_domain,
+            entity_name,
+            json.dumps(overrides) if overrides is not None else None,
             dataset_id,
         )
 

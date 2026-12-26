@@ -31,26 +31,12 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import type { ChartSpec, DataProfile } from "@/lib/types/universal-dashboard";
+import { CHART_PALETTE } from "@/lib/design-tokens";
 
 // ── Colour utilities ──────────────────────────────────────────────────────────
 
-function hexToRgb(hex: string): [number, number, number] {
-  const h = hex.replace("#", "");
-  return [
-    parseInt(h.slice(0, 2), 16),
-    parseInt(h.slice(2, 4), 16),
-    parseInt(h.slice(4, 6), 16),
-  ];
-}
-
-function buildPalette(accent: string, n: number): string[] {
-  const [r, g, b] = hexToRgb(accent);
-  return Array.from({ length: n }, (_, i) => {
-    const t = i / Math.max(n - 1, 1);
-    const mix = (channel: number) =>
-      Math.round(channel * (1 - t * 0.55) + 255 * t * 0.1);
-    return `rgb(${mix(r)},${mix(g)},${mix(b)})`;
-  });
+function buildPalette(_accent: string, n: number): string[] {
+  return Array.from({ length: Math.max(n, 1) }, (_, i) => CHART_PALETTE[i % CHART_PALETTE.length]);
 }
 
 // ── Data extraction helpers ───────────────────────────────────────────────────
@@ -216,9 +202,8 @@ function LineChartRenderer({ spec, profile, accent }: ChartRendererProps) {
 
 function ComboBarLineRenderer({ spec, profile, accent }: ChartRendererProps) {
   const data = extractChartData(profile, spec);
-  const [r, g, b] = hexToRgb(accent);
-  const barColor = accent;
-  const lineColor = `rgb(${Math.round(r * 0.5)},${Math.round(g * 0.5 + 128)},${Math.round(b * 0.7 + 80)})`;
+  const barColor = CHART_PALETTE[0] || accent;
+  const lineColor = CHART_PALETTE[1];
   const yKeys = spec.y_columns.length > 0 ? spec.y_columns : ["value"];
 
   return (

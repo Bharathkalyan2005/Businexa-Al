@@ -19,6 +19,7 @@ def run_full_analysis(
     business_type: str,
     role_mapping: dict[str, str | None] | None = None,
     auto_role_mapping: dict[str, str | None] | None = None,
+    domain: str | None = None,
 ) -> dict[str, Any]:
     """Run analytics using confirmed or auto-detected column roles."""
     mapping = merge_role_mapping(auto_role_mapping or {}, role_mapping)
@@ -30,6 +31,8 @@ def run_full_analysis(
         role_mapping=role_mapping,
         auto_role_mapping=auto_role_mapping,
     )
+    if domain:
+        metrics["domain"] = domain
 
     if not viable:
         return {

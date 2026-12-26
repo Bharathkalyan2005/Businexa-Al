@@ -8,8 +8,79 @@ from typing import Any
 def generate_insights(metrics: dict[str, Any]) -> list[dict[str, str]]:
     """Generate deterministic insight strings from computed metrics.
 
-    Each insight has a 'text' and 'category' (growth | profitability | anomaly | product).
+    Each insight has a 'text' and 'category' (growth | profitability | anomaly | product | workforce).
     """
+    domain = metrics.get("domain")
+    if domain == "hr_analytics":
+        hr_insights: list[dict[str, str]] = []
+        headcount = metrics.get("orders")
+        comp = metrics.get("revenue")
+        avg_comp = metrics.get("average_order_value")
+        top_cohorts = metrics.get("top_products", [])
+
+        if headcount:
+            hr_insights.append({
+                "text": f"Monitored workforce consists of {headcount:,} active personnel across tracked cohorts.",
+                "category": "growth",
+            })
+        if comp and avg_comp:
+            hr_insights.append({
+                "text": f"Total recorded compensation is ${comp:,.2f}, averaging ${avg_comp:,.2f} per employee.",
+                "category": "profitability",
+            })
+        if top_cohorts:
+            top = top_cohorts[0]
+            hr_insights.append({
+                "text": f"Largest demographic cohort concentration is '{top.get('product')}', accounting for {top.get('pct_of_total', 0):.0f}% of total compensation.",
+                "category": "product",
+            })
+            if len(top_cohorts) >= 2:
+                hr_insights.append({
+                    "text": f"Secondary demographic cohort is '{top_cohorts[1].get('product')}' at {top_cohorts[1].get('pct_of_total', 0):.0f}% of compensation allocation.",
+                    "category": "product",
+                })
+        if not hr_insights:
+            hr_insights.append({
+                "text": "HR workforce dataset recorded successfully across organizational cohorts.",
+                "category": "growth",
+            })
+        return hr_insights
+
+    if domain == "entertainment":
+        media_insights: list[dict[str, str]] = []
+        titles = metrics.get("orders") or metrics.get("row_count")
+        votes = metrics.get("revenue")
+        top_types = metrics.get("top_products", [])
+
+        if titles:
+            media_insights.append({
+                "text": f"Catalog contains {titles:,} curated titles across global releases.",
+                "category": "growth",
+            })
+        if votes:
+            media_insights.append({
+                "text": f"Catalog has garnered {int(votes):,} recorded audience engagement votes.",
+                "category": "profitability",
+            })
+        if top_types:
+            top = top_types[0]
+            pct = top.get("pct_of_total", 0)
+            media_insights.append({
+                "text": f"Primary content format is '{top.get('product')}', accounting for {pct:.1f}% of catalog titles.",
+                "category": "product",
+            })
+            if len(top_types) >= 2:
+                media_insights.append({
+                    "text": f"Secondary format is '{top_types[1].get('product')}' representing {top_types[1].get('pct_of_total', 0):.1f}% of content distribution.",
+                    "category": "product",
+                })
+        if not media_insights:
+            media_insights.append({
+                "text": "Media catalog indexed successfully across streaming formats.",
+                "category": "growth",
+            })
+        return media_insights
+
     insights: list[dict[str, str]] = []
 
     # --- Growth insights ---

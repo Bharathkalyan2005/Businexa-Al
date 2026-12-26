@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     """All config is read from environment variables (or a .env file)."""
 
     database_url: str = "postgresql://localhost:5432/bizlens"
-    internal_api_key: str = "bizlens_internal_secret_key_2025"
+    internal_api_key: str = ""
     cors_origins: str = "http://localhost:3000"
 
     # AI Keys

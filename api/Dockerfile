@@ -16,5 +16,5 @@ USER appuser
 # Expose port (Render/Railway set PORT env var)
 EXPOSE 8000
 
-# Production: 2 workers, access logs off (logs go via Python logging)
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2", "--no-access-log"]
+# Production: bind dynamic PORT (Render/Railway) with 2 workers
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 2 --no-access-log"]

@@ -1,8 +1,9 @@
+import { auth } from "@clerk/nextjs/server";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
 import { getBusinessForCurrentUser } from "@/actions/business";
-import { Sidebar } from "@/components/layout/sidebar";
+import { DashboardShell } from "@/components/layout/dashboard-shell";
 
 type DashboardLayoutProps = LayoutProps<"/dashboard/[businessId]">;
 
@@ -10,6 +11,7 @@ export default async function DashboardLayout({
   children,
   params,
 }: DashboardLayoutProps) {
+  await auth.protect();
   const { businessId } = await params;
   const business = await getBusinessForCurrentUser(businessId);
 
@@ -18,10 +20,9 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background">
-      <Sidebar businessId={businessId} businessName={business.name} />
-      <div className="flex flex-1 flex-col overflow-y-auto">{children}</div>
-    </div>
+    <DashboardShell businessId={businessId} businessName={business.name}>
+      {children}
+    </DashboardShell>
   );
 }
 

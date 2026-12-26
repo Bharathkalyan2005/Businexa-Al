@@ -86,7 +86,7 @@ export function ProfilingResults({
         <Card>
           <CardContent className="pt-6">
             <p className="text-sm text-muted-foreground">Rows</p>
-            <p className="text-2xl font-semibold">{rowCount.toLocaleString()}</p>
+            <p suppressHydrationWarning className="text-2xl font-semibold">{rowCount.toLocaleString("en-US")}</p>
           </CardContent>
         </Card>
         <Card>
@@ -98,7 +98,7 @@ export function ProfilingResults({
         <Card>
           <CardContent className="pt-6">
             <p className="text-sm text-muted-foreground">Duplicates</p>
-            <p className="text-2xl font-semibold">{duplicateCount.toLocaleString()}</p>
+            <p suppressHydrationWarning className="text-2xl font-semibold">{duplicateCount.toLocaleString("en-US")}</p>
           </CardContent>
         </Card>
       </div>

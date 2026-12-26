@@ -428,52 +428,16 @@ def _fallback_dashboard(profile: dict[str, Any]) -> DashboardSpec:
 # ── Claude API caller ─────────────────────────────────────────────────────────
 
 async def _call_groq(prompt: str) -> str:
-    """Call Groq chat-completions API (OpenAI-compatible) for dashboard spec.
+    """Call unified Groq <-> Gemini JSON client and serialize back for Pydantic validation."""
+    from app.services.ai.llm_client import generate_json
 
-    Tries models in priority order — first available wins.
-    Models confirmed available on the free/dev tier as of 2026-09:
-      openai/gpt-oss-120b   — 120B, best quality
-      qwen/qwen3.8-27b      — 27B Qwen3, fast fallback
-    """
-    api_key = settings.groq_api_key
-    if not api_key:
-        raise RuntimeError(
-            "GROQ_API_KEY is not set in environment. "
-            "Add it to api/.env as GROQ_API_KEY=gsk_..."
-        )
-
-    _MODELS = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"]
-
-    last_exc: Exception | None = None
-    async with httpx.AsyncClient(timeout=45.0) as client:
-        for model in _MODELS:
-            try:
-                resp = await client.post(
-                    "https://api.groq.com/openai/v1/chat/completions",
-                    headers={
-                        "Authorization": f"Bearer {api_key}",
-                        "Content-Type": "application/json",
-                    },
-                    json={
-                        "model": model,
-                        "temperature": 0.2,
-                        "max_tokens": 2048,
-                        "messages": [
-                            {"role": "system", "content": _SYSTEM_PROMPT},
-                            {"role": "user",   "content": prompt},
-                        ],
-                        "response_format": {"type": "json_object"},
-                    },
-                )
-                resp.raise_for_status()
-                data = resp.json()
-                logger.info("Groq model '%s' responded successfully.", model)
-                return data["choices"][0]["message"]["content"]
-            except Exception as exc:
-                logger.warning("Groq model '%s' failed: %s", model, exc)
-                last_exc = exc
-
-    raise last_exc or RuntimeError("All Groq models failed.")
+    data = await generate_json(
+        _SYSTEM_PROMPT,
+        prompt,
+        max_tokens=2048,
+        temperature=0.2,
+    )
+    return json.dumps(data)
 
 
 def _parse_spec(raw: str) -> DashboardSpec:

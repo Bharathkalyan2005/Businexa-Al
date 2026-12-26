@@ -12,9 +12,12 @@ from typing import Any
 
 import httpx
 import pandas as pd
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile, status
 from pydantic import BaseModel
+from slowapi import Limiter
+from slowapi.util import get_remote_address
 
+from app.dependencies import verify_api_key
 from app.services.universal.profiler import build_data_profile
 from app.services.universal.spec_generator import (
     DashboardSpec,
@@ -24,8 +27,9 @@ from app.services.universal.spec_generator import (
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/universal", tags=["universal-dashboard"])
+limiter = Limiter(key_func=get_remote_address)
 
-_MAX_BYTES = 50 * 1024 * 1024  # 50 MB hard cap
+_MAX_BYTES = 10 * 1024 * 1024  # 10 MB hard cap
 
 
 # ── Response models ──────────────────────────────────────────────────────────
@@ -99,9 +103,12 @@ async def _fetch_blob(url: str) -> tuple[bytes, str]:
 # ── Endpoint ─────────────────────────────────────────────────────────────────
 
 @router.post("/generate", response_model=UniversalDashboardResponse)
+@limiter.limit("10/minute")
 async def generate_universal_dashboard(
+    request: Request,
     file: UploadFile | None = File(default=None),
     blob_url: str | None = Form(default=None),
+    _api_key: str = Depends(verify_api_key),
 ) -> UniversalDashboardResponse:
     """
     Stage 1 + 2 pipeline:

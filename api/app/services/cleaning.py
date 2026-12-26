@@ -109,47 +109,72 @@ def clean_dataframe(
             })
 
     # Normalize numeric role columns
+    # NOTE: Use sum(bool_list) / n rather than .mean() on the series — pandas
+    # StringDtype raises TypeError on .mean(); counting avoids that entirely.
     currency_pattern = re.compile(r"^[\$€£¥₹]?\s*-?\s*[\d,]+\.?\d*$")
     for col in df.columns:
-        if col in numeric_roles or (
-            not pd.api.types.is_numeric_dtype(df[col])
-            and df[col].dropna().astype(str).head(20).apply(
-                lambda x: bool(currency_pattern.match(str(x).strip()))
-            ).mean() >= 0.5
-        ):
-            original = df[col].copy()
-            coerced = df[col].apply(_strip_currency)
-            coerced = pd.to_numeric(coerced, errors="coerce")
-            failures = int((original.notna() & coerced.isna()).sum())
-            summary["numeric_coercion_failures"] += failures
-            df[col] = coerced
-            if failures:
-                summary["remaining_issues"].append(
-                    f"Column '{col}': {failures} value(s) could not be converted to numbers."
-                )
-            if col in numeric_roles:
-                summary["currency_columns_normalized"] += 1
+        try:
+            is_already_numeric = pd.api.types.is_numeric_dtype(df[col])
+            looks_like_currency = False
+            if not is_already_numeric and col not in numeric_roles:
+                # Sample up to 20 non-null values as plain strings and count matches.
+                # Avoid .mean() entirely — it crashes on StringDtype columns.
+                sample_strs = df[col].dropna().astype(str).head(20).tolist()
+                if sample_strs:
+                    matches = sum(
+                        1 for x in sample_strs
+                        if currency_pattern.match(str(x).strip())
+                    )
+                    looks_like_currency = (matches / len(sample_strs)) >= 0.5
+
+            if col in numeric_roles or looks_like_currency:
+                original = df[col].copy()
+                coerced = df[col].apply(_strip_currency)
+                coerced = pd.to_numeric(coerced, errors="coerce")
+                failures = int((original.notna() & coerced.isna()).sum())
+                summary["numeric_coercion_failures"] += failures
+                df[col] = coerced
+                if failures:
+                    summary["remaining_issues"].append(
+                        f"Column '{col}': {failures} value(s) could not be converted to numbers."
+                    )
+                if col in numeric_roles:
+                    summary["currency_columns_normalized"] += 1
+        except Exception as exc:
+            # One bad column must never crash the whole cleaning run
+            logger.warning("Skipping numeric coercion for column '%s': %s", col, exc)
+            summary["pipeline_log"].append({
+                "level": "warning",
+                "message": f"Skipped numeric coercion for column '{col}': {exc}",
+            })
 
     values_imputed = 0
     for col in df.columns:
-        missing_count = int(df[col].isna().sum())
-        if missing_count == 0:
-            continue
+        try:
+            missing_count = int(df[col].isna().sum())
+            if missing_count == 0:
+                continue
 
-        if pd.api.types.is_numeric_dtype(df[col]):
-            median_val = df[col].median()
-            if pd.notna(median_val):
-                df[col] = df[col].fillna(median_val)
-                values_imputed += missing_count
+            if pd.api.types.is_numeric_dtype(df[col]):
+                median_val = df[col].median()
+                if pd.notna(median_val):
+                    df[col] = df[col].fillna(median_val)
+                    values_imputed += missing_count
+                else:
+                    summary["remaining_issues"].append(f"Column '{col}': all values missing.")
+            elif pd.api.types.is_datetime64_any_dtype(df[col]):
+                summary["remaining_issues"].append(
+                    f"Column '{col}': {missing_count} missing date(s) left as null."
+                )
             else:
-                summary["remaining_issues"].append(f"Column '{col}': all values missing.")
-        elif pd.api.types.is_datetime64_any_dtype(df[col]):
-            summary["remaining_issues"].append(
-                f"Column '{col}': {missing_count} missing date(s) left as null."
-            )
-        else:
-            df[col] = df[col].fillna("Unknown")
-            values_imputed += missing_count
+                df[col] = df[col].fillna("Unknown")
+                values_imputed += missing_count
+        except Exception as exc:
+            logger.warning("Skipping imputation for column '%s': %s", col, exc)
+            summary["pipeline_log"].append({
+                "level": "warning",
+                "message": f"Skipped imputation for column '{col}': {exc}",
+            })
 
     summary["values_imputed"] = values_imputed
     summary["cleaned_row_count"] = len(df)

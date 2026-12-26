@@ -7,6 +7,7 @@ interface HealthScoreProps {
   profitMargin: number | null;
   repeatRate: number | null;
   orders: number | null;
+  domain?: string;
 }
 
 export function computeBusinessHealthScore({
@@ -14,6 +15,7 @@ export function computeBusinessHealthScore({
   profitMargin,
   repeatRate,
   orders,
+  domain,
 }: HealthScoreProps): { score: number; label: string; components: { name: string; score: number; weight: string }[] } {
   // Composite score components (0-100 scale):
   // 1. Growth Stability (30% weight)
@@ -61,14 +63,39 @@ export function computeBusinessHealthScore({
   else if (finalScore < 75) label = "Fair";
   else if (finalScore < 88) label = "Good";
 
+  const isHr = domain === "hr_analytics";
+  const isMedia = domain === "entertainment";
+
+  const getComponentName = (type: "growth" | "profit" | "retention" | "volume") => {
+    if (isHr) {
+      if (type === "growth") return "Headcount Stability";
+      if (type === "profit") return "Compensation Equity";
+      if (type === "retention") return "Staff Retention";
+      return "Personnel Volume";
+    }
+    if (isMedia) {
+      if (type === "growth") return "Catalog Breadth";
+      if (type === "profit") return "Audience Reach";
+      if (type === "retention") return "Format Diversity";
+      return "Content Volume";
+    }
+    return type === "growth"
+      ? "Revenue Growth"
+      : type === "profit"
+      ? "Profit Margin"
+      : type === "retention"
+      ? "Customer Retention"
+      : "Activity Volume";
+  };
+
   return {
     score: finalScore,
     label,
     components: [
-      { name: "Revenue Growth", score: growthScore, weight: "30%" },
-      { name: "Profit Margin", score: profitScore, weight: "30%" },
-      { name: "Customer Retention", score: retentionScore, weight: "20%" },
-      { name: "Activity Volume", score: volumeScore, weight: "20%" },
+      { name: getComponentName("growth"), score: growthScore, weight: "30%" },
+      { name: getComponentName("profit"), score: profitScore, weight: "30%" },
+      { name: getComponentName("retention"), score: retentionScore, weight: "20%" },
+      { name: getComponentName("volume"), score: volumeScore, weight: "20%" },
     ],
   };
 }
@@ -78,8 +105,11 @@ export function HealthScore({
   profitMargin,
   repeatRate,
   orders,
+  domain,
 }: HealthScoreProps) {
-  const health = computeBusinessHealthScore({ growthPct, profitMargin, repeatRate, orders });
+  const isHr = domain === "hr_analytics";
+  const isMedia = domain === "entertainment";
+  const health = computeBusinessHealthScore({ growthPct, profitMargin, repeatRate, orders, domain });
 
   const colorClass =
     health.score >= 80
@@ -90,13 +120,25 @@ export function HealthScore({
       ? "text-amber-600 dark:text-amber-400"
       : "text-rose-600 dark:text-rose-400";
 
+  const title = isHr
+    ? "Workforce Stability Index"
+    : isMedia
+    ? "Catalog Quality Score"
+    : "Business Health Score";
+
+  const description = isHr
+    ? "Composite staffing & organizational rating"
+    : isMedia
+    ? "Composite streaming & audience reach rating"
+    : "Composite operational & financial rating";
+
   return (
     <Card className="border-border/80 bg-card/60 backdrop-blur-sm">
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>
-            <CardTitle className="text-base font-semibold">Business Health Score</CardTitle>
-            <CardDescription>Composite operational & financial rating</CardDescription>
+            <CardTitle className="text-base font-semibold">{title}</CardTitle>
+            <CardDescription>{description}</CardDescription>
           </div>
           <ShieldCheck className="size-5 text-primary" />
         </div>

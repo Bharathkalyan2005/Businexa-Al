@@ -1,32 +1,55 @@
-import { UserButton } from "@clerk/nextjs";
-import { User } from "lucide-react";
+"use client";
+
+import { Show, UserButton } from "@clerk/nextjs";
+import { Menu } from "lucide-react";
+
+import { useMobileNav } from "@/components/layout/dashboard-shell";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { Button } from "@/components/ui/button";
 
 type DashboardHeaderProps = {
   title: string;
   description?: string;
+  children?: React.ReactNode;
 };
 
-const isPlaceholderKey =
-  !process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ||
-  process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY.includes("placeholder") ||
-  process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY.includes("xxxxxxxx");
+export function DashboardHeader({ title, description, children }: DashboardHeaderProps) {
+  const { openDrawer } = useMobileNav();
 
-export function DashboardHeader({ title, description }: DashboardHeaderProps) {
   return (
-    <header className="flex items-start justify-between border-b border-border bg-background px-8 py-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-        {description ? (
-          <p className="mt-1 text-sm text-muted-foreground">{description}</p>
-        ) : null}
-      </div>
-      {isPlaceholderKey ? (
-        <div className="flex size-8 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
-          <User className="size-4" />
+    <header className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur-sm">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
+        <div className="flex min-w-0 items-center gap-3">
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            onClick={openDrawer}
+            aria-label="Open navigation menu"
+            className="size-8 shrink-0 md:hidden"
+          >
+            <Menu className="size-4" />
+          </Button>
+          <div className="min-w-0">
+            <h1 className="truncate text-lg font-semibold tracking-tight sm:text-xl">
+              {title}
+            </h1>
+            {description ? (
+              <p className="mt-0.5 truncate text-xs text-muted-foreground sm:text-sm">
+                {description}
+              </p>
+            ) : null}
+          </div>
         </div>
-      ) : (
-        <UserButton />
-      )}
+
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          {children}
+          <ThemeToggle />
+          <Show when="signed-in">
+            <UserButton />
+          </Show>
+        </div>
+      </div>
     </header>
   );
 }

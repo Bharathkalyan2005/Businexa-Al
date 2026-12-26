@@ -2,6 +2,8 @@
 
 AI-powered business analytics for small business owners. Upload sales data, get deterministic KPIs, and plain-language insights.
 
+> 📖 **Full Technical Architecture & Deep Dive**: See [PROJECT_DOCUMENTATION.md](file:///c:/Users/bhara/Downloads/BizLens/PROJECT_DOCUMENTATION.md) for detailed end-to-end system mechanics, universal schema-agnostic profiling, database models, and API specifications.
+
 ## Monorepo structure
 
 | Folder | Purpose | Deploy target |

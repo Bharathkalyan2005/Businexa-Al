@@ -117,9 +117,27 @@ def _fuzzy_ratio(a: str, b: str) -> float:
     return SequenceMatcher(None, a, b).ratio()
 
 
+NON_MONETARY_TOKENS = {
+    "year", "release year", "birth year", "grad year", "model year",
+    "votes", "vote", "rating", "ratings", "imdb", "imdb rating", "score", "scores", "points",
+    "views", "likes", "followers", "duration", "minutes", "seconds", "hours",
+    "rank", "ranking", "latitude", "longitude", "zip", "zipcode", "postal", "phone",
+    "id", "identifier", "season", "seasons", "episode", "episodes",
+    "age", "days", "months"
+}
+
+
 def _header_score(header: str, role: str, business_type: str) -> tuple[float, str]:
     normalized = normalize_header(header)
     tokens = set(normalized.split())
+
+    # Disqualify non-monetary columns from cost and amount roles
+    if role in {"amount_column", "cost_column"}:
+        if any(tok in normalized for tok in ["year", "vote", "rating", "imdb", "score", "duration", "season", "episode", "latitude", "longitude"]):
+            return 0.0, "header explicitly indicates non-monetary dimension"
+        if tokens & {"year", "votes", "rating", "imdb", "score", "duration", "rank", "age", "phone", "zip", "id"}:
+            return 0.0, "header matches non-monetary token"
+
     best = 0.0
     best_match = ""
 
@@ -258,6 +276,13 @@ def _content_score(series: pd.Series, role: str, row_count: int) -> tuple[float,
                 if meta["median"] > 1000:
                     score -= 0.30
                 return max(score, 0.0), meta
+            # Calendar year check: if values are within [1800, 2100], it is a date/year dimension, not monetary cost or amount
+            if meta["is_integer_like"] and 1800 <= meta["median"] <= 2100:
+                min_v = float(vals.min())
+                max_v = float(vals.max())
+                if min_v >= 1800 and max_v <= 2100:
+                    return 0.0, {"reason": "calendar year values"}
+
             score = 0.7
             if meta["median"] >= 1:
                 score = 0.78
@@ -426,6 +451,11 @@ def build_role_mapping(column_analyses: list[dict[str, Any]]) -> dict[str, str |
                 best_score = score
                 best_col = col
         if best_col:
+            # Require cost-related header evidence before assigning cost_column in Pass 2
+            if role == "cost_column":
+                matching = [a for a in column_analyses if a["column_name"] == best_col]
+                if matching and matching[0]["role_details"].get("cost_column", {}).get("header_score", 0.0) <= 0.0:
+                    continue
             mapping[role] = best_col
             used.add(best_col)
 

@@ -1,0 +1,301 @@
+PatientID,Age,Gender,BloodPressure,Cholesterol,Glucose,BMI,HeartRate,Smoker,HeartDisease,AdmissionDate,LengthOfStay
+PT-50000,82.0,Male,Normal,Borderline,178.9,26.7,87.0,No,1,2023-05-14,9.0
+PT-50001,55.0,Female,High Stage 1,High,99.2,33.9,62.0,Yes,1,2023-12-05,15.0
+PT-50002,70.0,Female,Normal,Borderline,119.8,37.2,76.0,No,0,2020-02-25,17.0
+PT-50003,58.0,Male,High Stage 2,High,102.7,23.8,103.0,Yes,0,2023-12-27,1.0
+PT-50004,35.0,Male,Elevated,Desirable,70.9,41.8,103.0,No,0,2023-12-04,6.0
+PT-50005,55.0,Female,High Stage 1,Desirable,110.5,32.2,71.0,No,0,2023-06-19,11.0
+PT-50006,81.0,Female,Normal,Borderline,104.8,39.3,94.0,No,1,2022-11-28,6.0
+PT-50007,83.0,Male,High Stage 1,High,183.4,30.1,78.0,No,0,2023-08-24,18.0
+PT-50008,82.0,Male,High Stage 1,Borderline,99.5,39.8,81.0,No,1,2023-02-14,9.0
+PT-50009,61.0,Male,High Stage 1,Desirable,199.8,29.5,56.0,No,0,2022-03-07,12.0
+PT-50010,43.0,Male,Elevated,Desirable,81.1,37.3,95.0,No,0,2020-05-18,12.0
+PT-50011,59.0,Male,Normal,Desirable,70.2,26.7,95.0,No,1,2020-06-11,4.0
+PT-50012,63.0,Female,High Stage 1,Borderline,171.3,17.5,99.0,No,0,2023-05-25,3.0
+PT-50013,42.0,Male,High Stage 1,Desirable,101.4,35.3,79.0,Yes,0,2021-09-08,8.0
+PT-50014,82.0,Male,Normal,Borderline,92.7,,74.0,No,1,2021-11-23,12.0
+PT-50015,58.0,Male,High Stage 1,Desirable,192.9,40.7,104.0,Yes,1,2020-11-28,9.0
+PT-50016,46.0,Male,Normal,Desirable,188.0,31.4,95.0,Yes,1,2022-02-06,11.0
+PT-50017,53.0,Female,Normal,High,110.2,26.3,70.0,Yes,1,2021-08-25,8.0
+PT-50018,31.0,Male,Elevated,Desirable,128.6,36.4,104.0,Yes,0,2021-06-03,9.0
+PT-50019,61.0,Female,High Stage 2,Borderline,94.3,,59.0,No,0,2023-08-26,6.0
+PT-50020,45.0,Female,Normal,Borderline,156.2,27.5,105.0,No,0,2020-11-28,16.0
+PT-50021,80.0,Female,High Stage 2,Borderline,199.3,34.7,92.0,No,0,2021-07-18,15.0
+PT-50022,43.0,Male,Normal,High,80.1,27.9,93.0,No,1,2020-03-07,7.0
+PT-50023,39.0,Female,High Stage 2,Desirable,71.0,20.5,84.0,No,0,2020-07-02,18.0
+PT-50024,61.0,Male,Normal,High,73.3,21.7,92.0,No,0,2023-04-11,16.0
+PT-50025,43.0,Male,Elevated,Desirable,,38.4,64.0,Yes,0,2020-01-29,13.0
+PT-50026,45.0,Male,Normal,Borderline,115.3,28.7,93.0,Yes,0,2022-01-22,18.0
+PT-50027,48.0,Female,High Stage 1,Desirable,196.6,26.1,61.0,No,0,2020-12-20,19.0
+PT-50028,66.0,Female,Normal,Desirable,188.0,25.4,102.0,No,1,2020-07-31,14.0
+PT-50029,41.0,Female,High Stage 2,Borderline,87.9,26.0,103.0,No,0,2023-08-06,12.0
+PT-50030,79.0,Female,Normal,Borderline,197.1,24.7,99.0,No,1,2023-05-05,10.0
+PT-50031,46.0,Male,Normal,Desirable,186.0,36.9,80.0,Yes,0,2020-03-09,4.0
+PT-50032,71.0,Male,High Stage 2,Borderline,126.2,34.7,87.0,No,0,2023-02-03,9.0
+PT-50033,81.0,Female,High Stage 1,Borderline,153.9,32.1,59.0,No,0,2023-03-28,20.0
+PT-50034,66.0,Female,Normal,High,144.6,36.9,69.0,No,1,2022-12-25,15.0
+PT-50035,47.0,Male,Elevated,Desirable,143.7,20.2,55.0,Yes,0,2022-06-24,3.0
+PT-50036,65.0,Male,Elevated,Desirable,92.2,38.0,86.0,No,1,2021-05-26,14.0
+PT-50037,71.0,Male,High Stage 2,Borderline,184.3,23.5,108.0,No,0,2023-08-29,9.0
+PT-50038,70.0,Male,Elevated,Borderline,80.0,20.3,107.0,No,1,2023-01-01,2.0
+PT-50039,27.0,Female,Normal,Desirable,181.5,30.3,90.0,No,0,2022-04-17,9.0
+PT-50040,30.0,Female,High Stage 1,Borderline,,26.4,100.0,No,0,2021-11-25,7.0
+PT-50041,42.0,Male,Normal,High,166.7,35.0,67.0,No,1,2021-09-07,9.0
+PT-50042,46.0,Female,High Stage 1,High,184.6,36.0,95.0,Yes,0,2022-10-17,20.0
+PT-50043,67.0,Male,Normal,Borderline,,38.2,100.0,No,0,2020-02-16,11.0
+PT-50044,30.0,Female,Elevated,High,151.1,21.9,61.0,No,1,2021-06-02,8.0
+PT-50045,52.0,Male,Normal,Borderline,87.5,33.6,106.0,No,0,2023-11-14,4.0
+PT-50046,72.0,Male,Normal,Desirable,131.3,25.9,106.0,Yes,1,2021-10-21,6.0
+PT-50047,78.0,Female,Normal,Borderline,109.7,33.9,90.0,Yes,0,2021-12-04,3.0
+PT-50048,28.0,Female,High Stage 1,Desirable,199.9,35.4,89.0,No,0,2022-02-26,2.0
+PT-50049,51.0,Male,Normal,Borderline,74.8,37.6,60.0,No,0,2020-06-09,14.0
+PT-50050,42.0,Female,Normal,Borderline,146.4,28.1,94.0,No,0,2021-09-05,12.0
+PT-50051,62.0,Male,High Stage 1,Desirable,107.6,29.8,100.0,No,0,2023-06-22,4.0
+PT-50052,74.0,Male,Normal,Borderline,105.4,31.4,94.0,Yes,0,2021-11-16,10.0
+PT-50053,60.0,Male,High Stage 2,Desirable,82.0,30.7,109.0,No,0,2020-11-15,16.0
+PT-50054,60.0,Male,Elevated,Desirable,89.4,37.4,79.0,Yes,0,2023-06-19,6.0
+PT-50055,60.0,Male,High Stage 1,High,168.4,25.8,78.0,No,0,2023-09-03,4.0
+PT-50056,42.0,Male,High Stage 1,Desirable,146.0,38.3,69.0,No,0,2020-01-20,19.0
+PT-50057,64.0,Female,Elevated,High,119.1,21.3,96.0,Yes,0,2022-09-13,14.0
+PT-50058,35.0,Female,High Stage 1,Borderline,166.8,35.1,55.0,Yes,1,2023-02-16,20.0
+PT-50059,55.0,Female,Elevated,Desirable,101.1,35.3,86.0,No,0,2022-11-18,6.0
+PT-50060,79.0,Female,High Stage 2,High,142.4,32.1,80.0,Yes,0,2023-01-09,9.0
+PT-50061,36.0,Female,High Stage 2,High,148.8,23.9,93.0,Yes,0,2021-08-27,12.0
+PT-50062,30.0,Female,Elevated,Desirable,86.5,32.4,109.0,No,0,2022-12-23,17.0
+PT-50063,29.0,Male,Normal,Desirable,190.9,22.7,94.0,No,0,2022-01-23,19.0
+PT-50064,26.0,Male,High Stage 1,Borderline,113.5,18.7,102.0,No,0,2021-03-19,7.0
+PT-50065,40.0,Female,High Stage 1,Borderline,82.5,36.2,97.0,Yes,0,2022-08-30,19.0
+PT-50066,41.0,Female,Normal,Desirable,95.0,27.5,93.0,Yes,1,2023-05-05,6.0
+PT-50067,30.0,Male,Normal,High,147.3,23.4,67.0,No,0,2021-01-09,10.0
+PT-50068,75.0,Male,High Stage 2,Desirable,163.3,35.1,62.0,No,1,2021-07-19,9.0
+PT-50069,31.0,Male,Normal,Borderline,127.9,26.5,88.0,No,0,2021-11-10,17.0
+PT-50070,41.0,Female,High Stage 2,Desirable,90.3,31.5,79.0,No,0,2023-02-25,11.0
+PT-50071,41.0,Female,High Stage 2,Borderline,163.1,25.1,75.0,No,1,2023-12-26,10.0
+PT-50072,58.0,Female,Elevated,High,169.7,20.9,72.0,No,0,2022-02-12,15.0
+PT-50073,60.0,Male,Normal,Borderline,137.6,22.8,65.0,Yes,1,2022-09-23,12.0
+PT-50074,50.0,Female,Normal,Desirable,115.7,,108.0,No,0,2022-09-22,17.0
+PT-50075,45.0,Male,Normal,Desirable,162.9,29.9,104.0,No,1,2022-09-20,3.0
+PT-50076,64.0,Female,Normal,Desirable,97.3,33.4,62.0,No,1,2021-01-14,2.0
+PT-50077,71.0,Female,High Stage 1,Desirable,81.6,41.2,109.0,No,1,2022-03-19,4.0
+PT-50078,52.0,Male,High Stage 2,High,123.3,32.0,108.0,Yes,0,2023-11-24,12.0
+PT-50079,82.0,Male,High Stage 1,Desirable,191.9,41.2,65.0,No,1,2022-02-17,5.0
+PT-50080,71.0,Male,High Stage 1,Desirable,100.3,21.6,64.0,No,0,2022-11-13,13.0
+PT-50081,44.0,Female,High Stage 2,High,95.7,19.6,57.0,No,0,2021-08-23,15.0
+PT-50082,82.0,Female,Elevated,High,95.3,20.0,88.0,No,1,2022-01-19,10.0
+PT-50083,39.0,Male,High Stage 1,Desirable,179.7,27.3,107.0,No,0,2022-05-21,9.0
+PT-50084,66.0,Female,Normal,Desirable,138.8,26.7,66.0,Yes,1,2022-03-09,4.0
+PT-50085,66.0,Male,Normal,Desirable,183.2,36.9,70.0,No,0,2020-12-04,4.0
+PT-50086,43.0,Male,Elevated,Borderline,,18.2,72.0,No,0,2022-08-29,9.0
+PT-50087,59.0,Female,High Stage 1,High,128.3,32.0,95.0,No,0,2023-06-04,19.0
+PT-50088,45.0,Male,High Stage 2,Borderline,169.5,41.4,80.0,Yes,1,2023-12-03,10.0
+PT-50089,71.0,Male,High Stage 1,Borderline,172.1,26.0,70.0,No,1,2023-08-01,6.0
+PT-50090,43.0,Male,High Stage 1,High,183.1,30.4,64.0,No,0,2021-06-11,19.0
+PT-50091,62.0,Male,Normal,High,142.5,32.7,88.0,No,1,2020-11-16,10.0
+PT-50092,55.0,Male,Normal,Desirable,177.1,32.6,92.0,No,0,2023-07-23,14.0
+PT-50093,41.0,Male,Normal,Borderline,142.2,30.8,90.0,No,0,2021-02-02,6.0
+PT-50094,78.0,Male,High Stage 1,Borderline,116.1,27.6,69.0,Yes,1,2022-05-26,12.0
+PT-50095,79.0,Male,Elevated,Desirable,178.7,27.1,85.0,Yes,0,2023-09-10,7.0
+PT-50096,55.0,Female,Elevated,High,106.0,20.6,62.0,Yes,0,2023-01-19,11.0
+PT-50097,59.0,Female,High Stage 2,Desirable,77.4,37.0,104.0,Yes,1,2022-12-16,5.0
+PT-50098,41.0,Female,Normal,Borderline,129.5,40.0,99.0,No,0,2022-11-02,2.0
+PT-50099,68.0,Male,Normal,Desirable,143.5,21.5,63.0,No,0,2021-03-17,14.0
+PT-50100,75.0,Female,High Stage 1,Desirable,94.9,21.3,61.0,No,1,2022-02-11,16.0
+PT-50101,65.0,Male,High Stage 2,Desirable,181.9,41.9,69.0,Yes,1,2021-09-01,8.0
+PT-50102,51.0,Female,Elevated,Borderline,116.9,17.6,55.0,No,0,2020-08-31,9.0
+PT-50103,71.0,Female,High Stage 1,Desirable,110.6,38.1,70.0,Yes,0,2020-09-30,11.0
+PT-50104,45.0,Male,High Stage 2,High,190.6,41.0,82.0,Yes,1,2020-09-09,4.0
+PT-50105,70.0,Male,Elevated,Borderline,95.1,35.7,60.0,No,1,2022-11-16,8.0
+PT-50106,35.0,Male,Normal,Borderline,97.8,23.8,83.0,No,0,2022-07-22,20.0
+PT-50107,49.0,Female,Elevated,High,112.3,36.5,91.0,No,1,2022-05-06,9.0
+PT-50108,63.0,Male,Normal,High,181.2,32.5,100.0,Yes,0,2023-02-26,14.0
+PT-50109,27.0,Female,Normal,High,164.8,35.2,59.0,No,1,2020-05-21,13.0
+PT-50110,69.0,Female,High Stage 2,Desirable,182.3,29.5,57.0,No,0,2021-05-12,17.0
+PT-50111,54.0,Male,High Stage 1,High,123.6,24.9,98.0,No,0,2023-08-18,20.0
+PT-50112,55.0,Male,Normal,Desirable,165.0,40.3,81.0,No,0,2022-08-15,3.0
+PT-50113,78.0,Male,Normal,High,126.8,31.3,56.0,No,1,2020-08-21,9.0
+PT-50114,43.0,Female,Normal,Desirable,103.1,25.9,81.0,No,1,2022-10-09,3.0
+PT-50115,33.0,Female,High Stage 1,Desirable,90.4,22.0,71.0,No,0,2022-06-14,6.0
+PT-50116,33.0,Male,Elevated,Desirable,191.8,34.1,69.0,No,0,2023-04-14,14.0
+PT-50117,71.0,Female,Elevated,Borderline,154.9,20.3,57.0,No,0,2023-01-06,5.0
+PT-50118,46.0,Male,Normal,High,121.0,31.9,108.0,Yes,0,2021-05-02,6.0
+PT-50119,64.0,Male,Elevated,Borderline,82.2,,59.0,No,0,2020-06-20,10.0
+PT-50120,28.0,Female,Normal,High,170.5,41.3,90.0,No,1,2022-11-03,7.0
+PT-50121,67.0,Female,Normal,High,98.7,37.7,80.0,No,0,2021-03-06,16.0
+PT-50122,77.0,Female,Elevated,High,148.4,25.6,56.0,Yes,0,2023-06-28,8.0
+PT-50123,38.0,Male,Normal,Borderline,142.3,,92.0,No,0,2021-03-23,17.0
+PT-50124,78.0,Male,High Stage 1,Desirable,190.6,41.6,99.0,No,0,2020-03-06,11.0
+PT-50125,29.0,Male,High Stage 1,Borderline,185.5,37.8,106.0,Yes,0,2023-04-10,10.0
+PT-50126,46.0,Female,Elevated,Desirable,196.7,,58.0,No,0,2023-03-28,14.0
+PT-50127,41.0,Female,High Stage 2,Borderline,145.6,35.0,62.0,Yes,0,2020-07-08,4.0
+PT-50128,42.0,Male,High Stage 2,Desirable,159.2,36.6,106.0,No,0,2021-03-30,18.0
+PT-50129,62.0,Male,Elevated,Desirable,88.5,41.9,102.0,Yes,0,2020-03-08,15.0
+PT-50130,70.0,Female,Normal,Borderline,158.2,37.5,98.0,No,1,2020-02-06,1.0
+PT-50131,48.0,Female,High Stage 1,Desirable,185.4,40.4,86.0,Yes,0,2023-06-28,6.0
+PT-50132,38.0,Female,Elevated,High,72.4,41.1,60.0,No,0,2023-10-19,18.0
+PT-50133,40.0,Female,Elevated,High,158.3,21.0,63.0,No,0,2021-09-26,3.0
+PT-50134,47.0,Male,Normal,Borderline,150.1,40.2,82.0,No,0,2022-07-09,17.0
+PT-50135,48.0,Male,High Stage 1,Borderline,185.1,18.3,87.0,Yes,0,2023-03-22,5.0
+PT-50136,83.0,Male,Elevated,High,180.7,34.1,80.0,No,1,2023-03-27,13.0
+PT-50137,68.0,Male,High Stage 2,Borderline,136.9,38.3,88.0,No,0,2020-05-21,12.0
+PT-50138,51.0,Female,Normal,Desirable,116.7,27.3,81.0,Yes,1,2022-07-28,20.0
+PT-50139,40.0,Female,Elevated,Desirable,144.0,38.5,87.0,No,0,2020-08-29,9.0
+PT-50140,25.0,Male,Elevated,High,,33.9,93.0,No,0,2021-12-28,17.0
+PT-50141,57.0,Male,Normal,Desirable,139.8,33.5,57.0,Yes,0,2022-03-27,16.0
+PT-50142,25.0,Male,Normal,Desirable,179.4,32.0,75.0,Yes,0,2020-12-29,17.0
+PT-50143,49.0,Female,High Stage 1,High,117.5,21.1,70.0,No,0,2020-08-04,12.0
+PT-50144,39.0,Female,High Stage 1,Borderline,171.3,41.4,68.0,No,0,2020-03-18,8.0
+PT-50145,84.0,Male,Elevated,Borderline,130.9,34.3,85.0,No,0,2023-03-28,8.0
+PT-50146,84.0,Male,Normal,High,116.5,38.5,106.0,No,0,2022-08-22,16.0
+PT-50147,76.0,Female,Elevated,Desirable,139.3,25.8,101.0,No,1,2022-05-05,4.0
+PT-50148,55.0,Female,High Stage 2,High,179.3,21.0,67.0,No,1,2022-12-10,14.0
+PT-50149,68.0,Female,High Stage 2,Desirable,168.0,34.3,97.0,Yes,1,2021-02-15,18.0
+PT-50150,50.0,Female,Normal,High,140.4,22.7,70.0,Yes,0,2023-12-08,4.0
+PT-50151,58.0,Female,Normal,Desirable,151.9,35.9,74.0,Yes,0,2020-11-29,4.0
+PT-50152,30.0,Female,High Stage 1,Desirable,80.0,32.6,56.0,No,0,2023-04-15,2.0
+PT-50153,48.0,Male,High Stage 2,Desirable,176.5,39.6,109.0,No,0,2020-04-02,20.0
+PT-50154,55.0,Female,Elevated,Desirable,195.5,39.0,106.0,No,0,2021-03-28,13.0
+PT-50155,65.0,Male,Normal,High,181.5,25.9,59.0,No,1,2023-03-19,10.0
+PT-50156,46.0,Female,Elevated,High,186.3,23.6,72.0,No,0,2023-07-06,6.0
+PT-50157,75.0,Male,Normal,High,99.5,18.2,78.0,No,0,2023-10-15,13.0
+PT-50158,44.0,Male,High Stage 1,Borderline,137.7,30.6,58.0,Yes,1,2021-05-06,9.0
+PT-50159,33.0,Female,Normal,Borderline,147.9,17.8,81.0,No,0,2021-04-21,20.0
+PT-50160,76.0,Male,High Stage 1,Desirable,170.2,29.6,61.0,Yes,1,2020-07-29,3.0
+PT-50161,27.0,Male,High Stage 2,Desirable,197.8,,71.0,No,0,2020-07-14,19.0
+PT-50162,49.0,Male,Normal,High,143.4,25.5,90.0,No,0,2023-08-06,14.0
+PT-50163,52.0,Female,Normal,Desirable,104.8,38.8,85.0,Yes,1,2022-03-05,9.0
+PT-50164,25.0,Female,Normal,Borderline,195.1,36.0,83.0,Yes,1,2021-03-19,6.0
+PT-50165,41.0,Female,Normal,Borderline,109.3,33.8,104.0,No,1,2020-09-06,19.0
+PT-50166,74.0,Female,High Stage 1,Desirable,150.0,28.3,58.0,No,0,2022-11-28,17.0
+PT-50167,78.0,Female,Normal,Desirable,154.8,31.5,73.0,Yes,1,2021-11-13,9.0
+PT-50168,49.0,Male,Elevated,Desirable,85.9,32.3,94.0,No,1,2022-10-15,10.0
+PT-50169,40.0,Female,High Stage 1,High,196.3,25.0,95.0,No,0,2021-05-20,3.0
+PT-50170,41.0,Female,Normal,Desirable,120.8,37.4,100.0,No,0,2021-10-11,20.0
+PT-50171,79.0,Male,Normal,Desirable,128.3,20.2,89.0,No,0,2021-11-13,2.0
+PT-50172,81.0,Female,High Stage 1,High,80.7,19.8,71.0,No,1,2022-07-15,17.0
+PT-50173,55.0,Male,High Stage 1,Desirable,76.9,18.5,61.0,Yes,0,2023-05-23,14.0
+PT-50174,52.0,Male,Normal,High,118.6,39.9,107.0,Yes,0,2023-12-12,11.0
+PT-50175,75.0,Female,Normal,Desirable,194.2,24.7,59.0,Yes,1,2022-07-11,11.0
+PT-50176,42.0,Female,High Stage 1,High,193.4,19.4,80.0,No,1,2020-10-17,7.0
+PT-50177,52.0,Male,Elevated,Desirable,125.0,32.8,85.0,Yes,0,2023-02-26,19.0
+PT-50178,51.0,Male,High Stage 2,Borderline,,33.2,97.0,No,0,2021-09-29,15.0
+PT-50179,67.0,Female,Normal,Desirable,150.1,22.6,98.0,Yes,0,2023-03-05,11.0
+PT-50180,27.0,Male,Normal,High,154.5,41.4,80.0,No,0,2021-03-25,12.0
+PT-50181,83.0,Male,Normal,Desirable,,,105.0,Yes,0,2022-09-19,16.0
+PT-50182,70.0,Female,High Stage 1,Desirable,189.7,27.8,66.0,Yes,1,2021-03-11,14.0
+PT-50183,34.0,Female,High Stage 1,Borderline,92.0,31.4,82.0,No,0,2021-08-27,20.0
+PT-50184,69.0,Female,Elevated,Borderline,99.0,34.0,102.0,No,1,2021-02-28,3.0
+PT-50185,40.0,Male,High Stage 2,Borderline,127.1,27.2,104.0,No,0,2020-09-19,20.0
+PT-50186,49.0,Male,High Stage 1,Desirable,96.5,22.2,103.0,No,0,2022-01-23,19.0
+PT-50187,55.0,Female,Elevated,High,123.3,28.0,67.0,No,1,2023-03-08,2.0
+PT-50188,66.0,Female,High Stage 1,Desirable,86.2,28.6,62.0,No,0,2022-03-06,6.0
+PT-50189,47.0,Male,Normal,High,96.0,34.3,75.0,No,1,2021-10-03,20.0
+PT-50190,38.0,Male,High Stage 1,Borderline,129.8,40.6,60.0,No,1,2021-10-03,20.0
+PT-50191,73.0,Male,Normal,High,123.9,,72.0,No,0,2022-03-12,11.0
+PT-50192,30.0,Female,Normal,Desirable,142.7,41.1,71.0,No,1,2023-11-20,2.0
+PT-50193,80.0,Female,High Stage 2,High,172.3,28.8,98.0,No,1,2020-02-04,9.0
+PT-50194,76.0,Female,High Stage 2,Borderline,125.4,22.7,88.0,No,0,2020-12-12,3.0
+PT-50195,59.0,Male,Normal,Borderline,185.8,30.7,73.0,No,1,2023-07-15,17.0
+PT-50196,51.0,Female,Elevated,Desirable,110.7,25.6,82.0,No,0,2022-05-09,6.0
+PT-50197,32.0,Female,High Stage 1,Desirable,163.2,29.3,101.0,No,0,2020-05-19,16.0
+PT-50198,73.0,Male,Elevated,Desirable,113.4,32.1,74.0,No,0,2022-02-06,12.0
+PT-50199,47.0,Female,Elevated,Desirable,146.5,35.3,61.0,No,1,2021-06-21,18.0
+PT-50200,59.0,Male,High Stage 1,Desirable,117.9,32.0,78.0,Yes,0,2022-05-01,15.0
+PT-50201,43.0,Male,High Stage 1,Borderline,199.9,25.2,70.0,Yes,0,2020-12-29,13.0
+PT-50202,63.0,Female,High Stage 1,Borderline,74.6,41.9,91.0,Yes,0,2023-02-28,7.0
+PT-50203,63.0,Female,High Stage 2,High,119.5,26.3,102.0,Yes,0,2020-08-01,13.0
+PT-50204,26.0,Male,Normal,Desirable,126.3,41.7,65.0,Yes,1,2023-11-20,5.0
+PT-50205,40.0,Female,High Stage 1,Desirable,160.3,23.4,62.0,No,0,2022-03-16,13.0
+PT-50206,56.0,Male,Normal,Borderline,183.9,23.3,94.0,No,0,2020-01-30,3.0
+PT-50207,30.0,Female,Normal,Borderline,196.7,37.3,95.0,No,0,2023-04-12,18.0
+PT-50208,34.0,Male,Normal,High,142.8,25.2,95.0,No,0,2022-04-07,11.0
+PT-50209,55.0,Male,Normal,High,133.9,18.0,76.0,No,1,2021-05-08,11.0
+PT-50210,46.0,Male,Elevated,Desirable,188.9,27.0,103.0,Yes,0,2020-02-20,11.0
+PT-50211,41.0,Male,Elevated,Desirable,155.8,41.4,57.0,Yes,0,2022-06-29,1.0
+PT-50212,81.0,Female,Elevated,Desirable,101.9,18.4,75.0,Yes,0,2021-12-10,16.0
+PT-50213,54.0,Male,High Stage 1,High,193.5,26.4,98.0,No,0,2022-06-08,1.0
+PT-50214,57.0,Male,Normal,Borderline,118.9,30.3,56.0,No,0,2023-02-02,7.0
+PT-50215,45.0,Male,Elevated,Desirable,124.0,32.8,99.0,Yes,0,2020-07-24,7.0
+PT-50216,45.0,Male,High Stage 1,Borderline,176.7,24.0,97.0,Yes,1,2020-05-16,6.0
+PT-50217,70.0,Male,Elevated,High,82.4,36.1,68.0,No,0,2022-12-01,1.0
+PT-50218,54.0,Male,Normal,High,199.5,34.0,68.0,No,1,2023-05-16,10.0
+PT-50219,40.0,Female,High Stage 1,Desirable,153.0,39.4,66.0,No,0,2020-02-10,1.0
+PT-50220,25.0,Female,High Stage 2,High,163.0,41.1,55.0,No,0,2022-01-31,20.0
+PT-50221,68.0,Female,High Stage 2,Desirable,171.5,28.0,56.0,No,0,2022-07-18,4.0
+PT-50222,56.0,Female,High Stage 2,Desirable,,20.4,75.0,Yes,1,2021-04-04,8.0
+PT-50223,31.0,Female,Elevated,High,176.0,21.9,103.0,No,1,2023-12-28,1.0
+PT-50224,66.0,Female,High Stage 2,Borderline,186.5,35.0,94.0,No,0,2021-06-12,15.0
+PT-50225,71.0,Male,Elevated,Borderline,184.5,28.5,66.0,Yes,0,2023-10-03,11.0
+PT-50226,65.0,Male,Normal,Borderline,155.6,30.8,98.0,No,0,2021-12-30,16.0
+PT-50227,84.0,Female,High Stage 1,Desirable,80.2,41.9,86.0,Yes,1,2022-12-13,17.0
+PT-50228,44.0,Female,High Stage 2,High,128.8,36.3,81.0,Yes,1,2021-09-23,19.0
+PT-50229,41.0,Female,Elevated,High,125.9,24.2,62.0,No,0,2020-08-27,20.0
+PT-50230,74.0,Male,Normal,Borderline,115.7,41.5,63.0,No,0,2021-06-16,20.0
+PT-50231,84.0,Female,Normal,High,,25.3,106.0,No,1,2021-05-24,15.0
+PT-50232,69.0,Male,Normal,Borderline,107.8,36.1,93.0,No,0,2022-12-28,18.0
+PT-50233,62.0,Male,Elevated,High,144.5,26.5,86.0,No,0,2023-03-13,12.0
+PT-50234,40.0,Female,Elevated,High,185.1,35.3,83.0,No,1,2020-03-24,20.0
+PT-50235,59.0,Male,High Stage 2,Borderline,148.0,29.1,103.0,No,0,2022-09-26,13.0
+PT-50236,47.0,Male,Normal,Desirable,170.1,29.2,92.0,Yes,0,2020-02-15,5.0
+PT-50237,40.0,Female,High Stage 1,Borderline,129.0,26.6,83.0,Yes,1,2020-07-12,11.0
+PT-50238,50.0,Female,Elevated,Borderline,89.4,30.3,107.0,Yes,1,2023-11-09,2.0
+PT-50239,65.0,Male,Elevated,Desirable,163.2,41.4,97.0,Yes,0,2022-05-06,12.0
+PT-50240,63.0,Male,Normal,Borderline,172.7,21.9,95.0,No,0,2021-04-10,7.0
+PT-50241,51.0,Female,Normal,High,189.4,38.9,97.0,No,0,2021-12-03,8.0
+PT-50242,60.0,Male,Elevated,Desirable,144.7,17.8,107.0,No,1,2022-07-04,15.0
+PT-50243,60.0,Female,High Stage 2,Desirable,121.5,22.2,77.0,Yes,0,2023-08-09,2.0
+PT-50244,43.0,Female,High Stage 1,Desirable,186.2,39.1,97.0,No,0,2020-01-27,20.0
+PT-50245,53.0,Female,High Stage 1,Borderline,185.9,40.0,107.0,No,0,2021-08-26,6.0
+PT-50246,52.0,Male,Elevated,High,109.6,25.7,60.0,No,0,2021-02-01,15.0
+PT-50247,71.0,Female,Normal,Desirable,180.4,22.8,76.0,No,1,2023-11-03,3.0
+PT-50248,41.0,Male,Elevated,Desirable,93.6,34.9,80.0,No,0,2023-01-02,5.0
+PT-50249,56.0,Male,Elevated,High,147.5,37.1,76.0,No,0,2022-06-05,6.0
+PT-50250,56.0,Female,High Stage 1,Desirable,92.5,20.0,56.0,No,0,2021-03-25,14.0
+PT-50251,44.0,Male,High Stage 1,Desirable,106.3,30.8,94.0,No,1,2023-05-05,12.0
+PT-50252,71.0,Female,Elevated,Borderline,93.8,21.8,68.0,Yes,1,2021-02-14,14.0
+PT-50253,44.0,Male,High Stage 1,Borderline,143.4,31.8,68.0,Yes,0,2020-11-16,10.0
+PT-50254,56.0,Male,Normal,Borderline,146.5,36.0,109.0,No,0,2020-08-25,19.0
+PT-50255,58.0,Male,Elevated,High,197.4,24.7,96.0,No,0,2021-12-06,16.0
+PT-50256,54.0,Female,Normal,Desirable,96.7,38.8,95.0,No,1,2022-05-22,19.0
+PT-50257,83.0,Female,High Stage 2,Borderline,161.6,19.9,60.0,Yes,0,2020-07-09,20.0
+PT-50258,62.0,Male,Normal,Borderline,177.9,22.2,78.0,Yes,1,2022-04-24,12.0
+PT-50259,31.0,Female,High Stage 1,Desirable,183.3,18.0,58.0,No,0,2021-12-18,6.0
+PT-50260,26.0,Male,High Stage 1,Desirable,76.1,41.2,86.0,No,0,2022-12-24,15.0
+PT-50261,26.0,Male,Normal,Borderline,95.5,30.5,89.0,Yes,0,2020-10-10,17.0
+PT-50262,44.0,Female,Elevated,High,114.0,37.2,63.0,No,0,2023-09-07,1.0
+PT-50263,51.0,Female,High Stage 1,High,140.8,37.3,66.0,Yes,0,2020-05-27,15.0
+PT-50264,62.0,Male,High Stage 2,Desirable,119.9,33.8,58.0,No,0,2021-06-27,16.0
+PT-50265,35.0,Male,High Stage 1,Desirable,195.0,37.3,61.0,No,0,2020-04-12,17.0
+PT-50266,38.0,Female,High Stage 2,High,158.6,26.8,56.0,No,0,2020-10-14,3.0
+PT-50267,79.0,Male,High Stage 2,Borderline,105.1,25.5,73.0,No,0,2021-03-18,18.0
+PT-50268,29.0,Male,Elevated,Desirable,197.6,37.0,91.0,No,1,2022-06-12,13.0
+PT-50269,59.0,Female,Normal,Desirable,176.1,26.1,90.0,No,1,2020-03-01,15.0
+PT-50270,53.0,Male,High Stage 1,Desirable,171.5,24.6,72.0,No,0,2020-07-12,17.0
+PT-50271,74.0,Female,High Stage 1,High,116.5,35.5,68.0,No,0,2021-07-12,15.0
+PT-50272,32.0,Female,High Stage 1,Desirable,188.2,24.8,70.0,No,0,2022-12-07,3.0
+PT-50273,74.0,Male,High Stage 1,Desirable,164.4,37.0,84.0,No,0,2020-11-28,3.0
+PT-50274,62.0,Male,High Stage 1,Desirable,79.8,41.1,102.0,Yes,1,2023-06-03,5.0
+PT-50275,25.0,Female,High Stage 1,Desirable,173.9,22.4,57.0,Yes,0,2020-09-12,11.0
+PT-50276,61.0,Female,Elevated,Desirable,195.2,22.8,106.0,Yes,1,2020-07-16,11.0
+PT-50277,77.0,Male,High Stage 1,Desirable,164.2,26.3,91.0,Yes,1,2021-04-04,9.0
+PT-50278,54.0,Male,Elevated,High,138.3,17.8,76.0,Yes,0,2020-08-06,10.0
+PT-50279,50.0,Male,High Stage 2,Desirable,191.9,20.1,64.0,No,1,2020-07-31,1.0
+PT-50280,48.0,Male,High Stage 1,High,133.3,25.2,77.0,No,1,2022-03-12,5.0
+PT-50281,38.0,Male,Normal,Borderline,159.1,33.7,62.0,No,0,2022-08-12,10.0
+PT-50282,41.0,Male,Elevated,Borderline,194.3,36.5,71.0,No,0,2023-04-07,18.0
+PT-50283,77.0,Male,Normal,Borderline,109.8,33.3,91.0,No,0,2021-12-02,18.0
+PT-50284,49.0,Female,High Stage 1,Desirable,187.5,33.5,55.0,Yes,0,2020-05-25,2.0
+PT-50285,75.0,Female,Elevated,High,118.0,36.9,83.0,No,0,2021-08-08,14.0
+PT-50286,55.0,Male,High Stage 2,Desirable,153.5,25.4,68.0,No,0,2021-01-27,7.0
+PT-50287,77.0,Female,Normal,Desirable,169.2,32.3,77.0,No,0,2020-02-16,4.0
+PT-50288,76.0,Female,Normal,Desirable,150.3,38.8,96.0,No,0,2021-10-12,3.0
+PT-50289,78.0,Female,Elevated,Borderline,159.6,20.4,85.0,No,0,2021-06-14,14.0
+PT-50290,38.0,Male,Normal,Desirable,,33.4,80.0,Yes,1,2021-08-24,2.0
+PT-50291,82.0,Female,High Stage 1,Borderline,134.3,28.8,91.0,No,1,2020-11-19,11.0
+PT-50292,36.0,Male,High Stage 2,High,177.0,28.8,92.0,Yes,0,2022-04-29,15.0
+PT-50293,40.0,Male,High Stage 1,Borderline,192.3,29.5,66.0,Yes,0,2022-11-17,2.0
+PT-50294,74.0,Female,Elevated,High,71.3,,83.0,Yes,1,2022-11-03,6.0
+PT-50295,39.0,Male,Normal,Desirable,139.3,35.4,84.0,No,1,2023-12-02,1.0
+PT-50296,78.0,Male,High Stage 2,Desirable,106.3,25.6,89.0,No,0,2020-05-29,9.0
+PT-50297,28.0,Female,Elevated,High,,23.4,60.0,No,0,2023-02-02,9.0
+PT-50298,28.0,Male,High Stage 1,Desirable,97.2,30.2,106.0,No,1,2021-07-26,11.0
+PT-50299,69.0,Male,Normal,High,75.8,36.9,68.0,No,1,2020-05-09,13.0
