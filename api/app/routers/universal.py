@@ -4,11 +4,9 @@ Orchestrates Stage 1 (profiling) + Stage 2 (LLM spec) in a single endpoint.
 Accepts: multipart file upload (CSV/Excel) OR a blob_url string.
 """
 
-from __future__ import annotations
-
 import io
 import logging
-from typing import Any
+from typing import Any, Optional
 
 import httpx
 import pandas as pd
@@ -106,8 +104,8 @@ async def _fetch_blob(url: str) -> tuple[bytes, str]:
 @limiter.limit("10/minute")
 async def generate_universal_dashboard(
     request: Request,
-    file: UploadFile | None = File(default=None),
-    blob_url: str | None = Form(default=None),
+    file: Optional[UploadFile] = File(default=None),
+    blob_url: Optional[str] = Form(default=None),
     _api_key: str = Depends(verify_api_key),
 ) -> UniversalDashboardResponse:
     """
@@ -124,7 +122,7 @@ async def generate_universal_dashboard(
         if len(content) > _MAX_BYTES:
             raise HTTPException(
                 status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
-                detail=f"File exceeds 50 MB limit ({len(content) / 1e6:.1f} MB).",
+                detail=f"File exceeds 10 MB limit ({len(content) / 1e6:.1f} MB).",
             )
         filename = file.filename or "upload.csv"
         df = _parse_bytes(content, filename)
