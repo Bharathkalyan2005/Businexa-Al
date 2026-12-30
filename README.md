@@ -1,5 +1,8 @@
 # Businexa AI
 
+![Project showcase: Businexa AI](docs/portfolio-cover.svg)
+
+
 AI-powered business analytics for small business owners. Upload sales data, get deterministic KPIs, and plain-language insights.
 
 > **Start here:** [Deployment guide](DEPLOYMENT.md) · [Python service](api/app) · [Frontend dashboard](web/src/app/dashboard) · [Automated API tests](api/tests)
