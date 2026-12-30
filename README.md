@@ -2,7 +2,19 @@
 
 AI-powered business analytics for small business owners. Upload sales data, get deterministic KPIs, and plain-language insights.
 
-> 📖 **Full Technical Architecture & Deep Dive**: See [PROJECT_DOCUMENTATION.md](file:///c:/Users/bhara/Downloads/BizLens/PROJECT_DOCUMENTATION.md) for detailed end-to-end system mechanics, universal schema-agnostic profiling, database models, and API specifications.
+> **Start here:** [Deployment guide](DEPLOYMENT.md) · [Python service](api/app) · [Frontend dashboard](web/src/app/dashboard) · [Automated API tests](api/tests)
+
+## How it works
+
+```text
+CSV upload → Schema profiling → Data cleaning → Deterministic analytics
+                                                  ↓
+                                       KPI dashboards and reports
+                                                  ↓
+                                    AI-assisted narrative and insights
+```
+
+The Python service performs data profiling, cleaning and KPI calculations. The Next.js interface presents business dashboards and reports. The AI insight workflow is designed around summarized metrics rather than transmitting complete raw datasets to the language model. Tests cover schema variations, analytics, cleaning, chat and reports, and LLM failover.
 
 ## Monorepo structure
 
